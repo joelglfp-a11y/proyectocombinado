@@ -1,0 +1,20 @@
+﻿<Page x:Class="ProyectoWPF.LoginPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ProyectoWPF"
+      mc:Ignorable="d" 
+      d:DesignHeight="600" d:DesignWidth="900"
+      Title="LoginPage">
+
+    <Grid>
+        <Button Content="Iniciar Sesión" HorizontalAlignment="Left" Margin="342,487,0,0" VerticalAlignment="Top" Click="Button_Click" Width="212"/>
+        <TextBox HorizontalAlignment="Left" Margin="376,381,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="144" TextChanged="TextBox_TextChanged_1"/>
+        <TextBox HorizontalAlignment="Left" Margin="376,320,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="144" TextChanged="TextBox_TextChanged"/>
+        <Label Content="Usuario" HorizontalAlignment="Left" Margin="376,289,0,0" VerticalAlignment="Top"/>
+        <Label Content="Contraseña" HorizontalAlignment="Left" Margin="376,350,0,0" VerticalAlignment="Top"/>
+        <Image HorizontalAlignment="Left" Height="269" Margin="316,46,0,0" VerticalAlignment="Top" Width="302" Source="/img/LogoApp.png" Stretch="None"/>
+
+    </Grid>
+</Page>
