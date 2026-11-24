@@ -22,8 +22,9 @@ public class Calendario {
         fecha=LocalDate.now();
     }
 
-    public Calendario(LocalDate fecha) {
+    public Calendario(LocalDate fecha, String motivo) {
         this.fecha = fecha;
+        this.motivo = motivo;
     }
 
     @Override
@@ -31,6 +32,7 @@ public class Calendario {
         return "Calendario{" +
                 "id_calendario=" + id_calendario +
                 ", fecha=" + fecha +
+                ", motivo=" + motivo +
                 '}';
     }
 
