@@ -6,6 +6,8 @@
 *.swp
 .buildlog/
 .history
+/ProyectoWPF/ProyectoWPF/bin/
+/ProyectoWPF/ProyectoWPF/obj
 
 
 
