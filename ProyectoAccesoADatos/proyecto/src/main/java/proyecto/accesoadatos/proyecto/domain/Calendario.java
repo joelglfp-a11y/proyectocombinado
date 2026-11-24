@@ -14,6 +14,8 @@ public class Calendario {
     private long id_calendario;
     @Column(name="fecha")
     private LocalDate fecha;
+    @Column(name="motivo")
+    private String motivo;
 
 
     public Calendario(){
@@ -46,5 +48,13 @@ public class Calendario {
 
     public void setFecha(LocalDate fecha) {
         this.fecha = fecha;
+    }
+
+    public String getMotivo() {
+        return motivo;
+    }
+
+    public void setMotivo(String motivo) {
+        this.motivo = motivo;
     }
 }
