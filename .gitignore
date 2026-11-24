@@ -7,7 +7,8 @@
 .buildlog/
 .history
 /ProyectoWPF/ProyectoWPF/bin/
-/ProyectoWPF/ProyectoWPF/obj
+/ProyectoWPF/ProyectoWPF/obj/
+/ProyectoWPF/.vs
 
 
 
