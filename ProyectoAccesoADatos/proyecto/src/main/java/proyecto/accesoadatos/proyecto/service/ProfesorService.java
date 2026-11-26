@@ -7,6 +7,8 @@ import java.util.Set;
 
 public interface ProfesorService {
 
+
+
     Set<Profesor> findAll();
     Optional<Profesor> findById(long id);
     Profesor addProfesor(Profesor profesor);
@@ -17,4 +19,5 @@ public interface ProfesorService {
     Set<Profesor> buscarPorApellidos(String apellidos);
     Set<Profesor> buscarPorNombreYApellidos(String nombre, String apellidos);
     Set<Profesor> buscarPorNombreOApellidos(String nombre, String apellidos);
+    Optional<Profesor> login(String usuario, String contrasenya);
 }

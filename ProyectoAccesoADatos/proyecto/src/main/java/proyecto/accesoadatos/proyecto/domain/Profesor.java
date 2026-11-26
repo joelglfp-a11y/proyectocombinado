@@ -1,5 +1,6 @@
 package proyecto.accesoadatos.proyecto.domain;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 @Entity
@@ -12,7 +13,8 @@ public class Profesor {
     private long id_profesor;
     @Column(name = "usuario")
     private String usuario;
-    @Column(name = "contrasenya")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @Column(name = "contrasenya", length = 255)
     private String contrasenya;
     @Column(name = "nombre")
     private String nombre;

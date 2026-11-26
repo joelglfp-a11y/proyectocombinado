@@ -6,8 +6,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
 import java.util.Set;
 
+import static org.ietf.jgss.GSSException.UNAUTHORIZED;
 import static proyecto.accesoadatos.proyecto.controller.Response.NOT_FOUND;
 
 @RestController
@@ -69,6 +71,16 @@ public class ProfesorController {
         return new ResponseEntity<>(addedProfesor, HttpStatus.OK);
     }
 
+    // {"usuario": "jperez", "contrasenya": "1234"}
+    @PostMapping("/profesoreslogin") //Login de profesor
+    public ResponseEntity<Response> login(@RequestBody Map<String, String> datos) {
+        return profesorService.login(datos.get("usuario"), datos.get("contrasenya"))
+                .map(p -> new ResponseEntity<>(Response.noErrorResponse(), HttpStatus.OK))
+                .orElseGet(() -> new ResponseEntity<>(
+                        Response.errorResonse(UNAUTHORIZED, "Credenciales incorrectas"),
+                        HttpStatus.UNAUTHORIZED));
+    }
+
     @PutMapping("/profesores/{id}") //Modifica un profesor
     public ResponseEntity<Profesor> modifyProfesor(@PathVariable long id, @RequestBody Profesor newProfesor) {
         Profesor profesor = profesorService.modifyProfesor(id, newProfesor);
@@ -80,6 +92,8 @@ public class ProfesorController {
         profesorService.deleteProfesor(usuario);
         return new ResponseEntity<>(Response.noErrorResponse(), HttpStatus.OK);
     }
+
+
 
     @ExceptionHandler(proyecto.accesoadatos.proyecto.exception.ProfesorNotFoundException.class)
     @ResponseBody
