@@ -14,10 +14,6 @@ public class ProyectoApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(ProyectoApplication.class, args);
 	}
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
 
     @Bean
     CommandLineRunner migrarContrasenyas(ProfesorServiceImpl servicio) {

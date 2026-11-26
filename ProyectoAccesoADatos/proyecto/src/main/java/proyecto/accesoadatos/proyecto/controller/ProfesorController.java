@@ -71,11 +71,15 @@ public class ProfesorController {
         return new ResponseEntity<>(addedProfesor, HttpStatus.OK);
     }
 
-    // {"usuario": "jperez", "contrasenya": "1234"}
-    @PostMapping("/profesoreslogin") //Login de profesor
-    public ResponseEntity<Response> login(@RequestBody Map<String, String> datos) {
+    @Autowired
+    private proyecto.accesoadatos.proyecto.security.JwtUtil jwtUtil;
+
+    @PostMapping("/profesoreslogin")
+    public ResponseEntity<?> login(@RequestBody Map<String, String> datos) {
         return profesorService.login(datos.get("usuario"), datos.get("contrasenya"))
-                .map(p -> new ResponseEntity<>(Response.noErrorResponse(), HttpStatus.OK))
+                .<ResponseEntity<?>>map(p -> new ResponseEntity<>(
+                        Map.of("token", jwtUtil.generarToken(p), "profesor", p),
+                        HttpStatus.OK))
                 .orElseGet(() -> new ResponseEntity<>(
                         Response.errorResonse(UNAUTHORIZED, "Credenciales incorrectas"),
                         HttpStatus.UNAUTHORIZED));
