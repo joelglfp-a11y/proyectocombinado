@@ -1,92 +1,94 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
+import 'package:proyecto/providers/bloqueo_calendario.dart';
 
-class RangoBloqueo {
-  final DateTime inicio;
-  final DateTime fin;
-
-  RangoBloqueo(this.inicio, this.fin);
-
-  RangoBloqueo.dia(DateTime fecha) : inicio = fecha, fin = fecha;
-}
-
-class SolicitudDiaScreen extends StatefulWidget {
-  @override
-  State<SolicitudDiaScreen> createState() => _SolicitudDiaScreenState();
-}
-
-class _SolicitudDiaScreenState extends State<SolicitudDiaScreen> {
-  DateTime _focusedDay = DateTime.now();
-  DateTime? _selectedDay;
-  final List<RangoBloqueo> _bloqueos = [
-    RangoBloqueo(DateTime.utc(2026, 12, 24), DateTime.utc(2027, 1, 6)), // rango
-    RangoBloqueo.dia(DateTime.utc(2026, 12, 31)), // día suelto
-    RangoBloqueo.dia(DateTime.utc(2027, 2, 14)), // día suelto
-  ];
-
-  bool _estaBloqueado(DateTime dia) {
-    return _bloqueos.any((r) => !dia.isBefore(r.inicio) && !dia.isAfter(r.fin));
-  }
+class SolicitudDiaScreen extends StatelessWidget {
+  const SolicitudDiaScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final provider = context.watch<SolicitudDiaProvider>();
+    final selectedDay = provider.selectedDay;
+
     return Scaffold(
       body: Column(
         children: [
           Text(
-            _selectedDay == null
+            selectedDay == null
                 ? 'Elige un día'
-                : 'Día elegido: ${_selectedDay!.day}/${_selectedDay!.month}/${_selectedDay!.year}',
+                : 'Día elegido: ${selectedDay.day}/${selectedDay.month}/${selectedDay.year}',
           ),
-          TableCalendar(
-            focusedDay: _focusedDay,
-            firstDay: DateTime(2025),
-            lastDay: DateTime(2030),
-            locale: 'es_ES',
-            onDaySelected: (selectedDay, focusedDay) {
-              //Deja pulsar dia de calendario y lo selecciona
-              setState(() {
-                _selectedDay = selectedDay;
-                _focusedDay = focusedDay;
-              });
-            },
-            selectedDayPredicate: (dia) => isSameDay(_selectedDay, dia),
-            enabledDayPredicate: (dia) => !_estaBloqueado(dia),
-            calendarFormat: CalendarFormat.month,
-            headerStyle: HeaderStyle(
-              formatButtonVisible: false,
-              titleCentered: true,
-            ),
-            calendarStyle: CalendarStyle(
-              todayDecoration: BoxDecoration(
-                color: Colors.blue,
-                shape: BoxShape.circle,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 40, 16, 0),
+            child: TableCalendar(
+              focusedDay: provider.focusedDay,
+              firstDay: DateTime(2025),
+              lastDay: DateTime(2030),
+              locale: 'es_ES',
+              onDaySelected: provider.seleccionarDia,
+              selectedDayPredicate: (dia) =>
+                  isSameDay(provider.selectedDay, dia),
+              enabledDayPredicate: (dia) => !provider.estaBloqueado(dia),
+              calendarFormat: CalendarFormat.month,
+              headerStyle: const HeaderStyle(
+                formatButtonVisible: false,
+                titleCentered: true,
               ),
-            ),
-            // estilo de los bloqueos por claude cambiar
-            calendarBuilders: CalendarBuilders(
-              disabledBuilder: (context, dia, focusedDay) {
-                if (!_estaBloqueado(dia)) return null;
-                return Container(
-                  margin: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: Colors.red.shade100,
-                    shape: BoxShape.circle,
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    '${dia.day}',
-                    style: const TextStyle(
-                      color: Colors.red,
-                      decoration: TextDecoration.lineThrough,
+              calendarStyle: const CalendarStyle(
+                todayDecoration: BoxDecoration(
+                  color: Colors.blue,
+                  shape: BoxShape.circle,
+                ),
+              ),
+              calendarBuilders: CalendarBuilders(
+                disabledBuilder: (context, dia, focusedDay) {
+                  if (!provider.estaBloqueado(dia)) return null;
+                  return Container(
+                    margin: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: Colors.red.shade100,
+                      shape: BoxShape.circle,
                     ),
-                  ),
-                );
-              },
+                    alignment: Alignment.center,
+                    child: Text(
+                      '${dia.day}',
+                      style: const TextStyle(color: Colors.red),
+                    ),
+                  );
+                },
+              ),
             ),
           ),
 
-          SizedBox(height: 30),
+          const SizedBox(height: 30),
+
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 20),
+            child: GridView.count(
+              crossAxisCount: 2,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              childAspectRatio: 1.8,
+              children: [
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.pushNamed(context, 'solicitar dia');
+                  },
+                  child: const Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.calendar_month_sharp, size: 30),
+                      SizedBox(height: 5),
+                      Text('solicitar dia'),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );
