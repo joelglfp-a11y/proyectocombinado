@@ -99,7 +99,7 @@ class UsuariosScreen extends StatelessWidget {
 
                 ElevatedButton(
                   onPressed: () {
-                    Navigator.pushNamed(context, 'solicitarMoscoso');
+                    Navigator.pushNamed(context, 'solicitudDia');
                   },
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
