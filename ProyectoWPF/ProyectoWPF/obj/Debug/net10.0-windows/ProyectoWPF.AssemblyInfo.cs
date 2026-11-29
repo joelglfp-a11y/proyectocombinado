@@ -13,11 +13,15 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProyectoWPF")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f7d168ad0bb3d5ace478be236ad821c49287d288")]
 =======
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e352c01c3a45428785d912516cef0826e4ff4908")]
 >>>>>>> Stashed changes
+=======
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e352c01c3a45428785d912516cef0826e4ff4908")]
+>>>>>>> DevelopWPF
 [assembly: System.Reflection.AssemblyProductAttribute("ProyectoWPF")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProyectoWPF")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
