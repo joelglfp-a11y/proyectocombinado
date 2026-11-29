@@ -1,14 +1,8 @@
 {
   "version": 2,
-<<<<<<< HEAD
-  "dgSpecHash": "t2jpxfgb7pc=",
+  "dgSpecHash": "W5H+CTmZ4Z8=",
   "success": true,
-  "projectFilePath": "C:\\Users\\dylan\\Documents\\GitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\ProyectoWPF.csproj",
-=======
-  "dgSpecHash": "DlD9gQRrN9c=",
-  "success": true,
-  "projectFilePath": "C:\\Users\\adrpasala\\Documents\\GitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\ProyectoWPF.csproj",
->>>>>>> DevelopWPF
+  "projectFilePath": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\ProyectoWPF.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }

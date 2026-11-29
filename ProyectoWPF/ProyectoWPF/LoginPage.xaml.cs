@@ -1,4 +1,5 @@
 ﻿using ProyectoWPF.Models;
+using ProyectoWPF.Services;
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
@@ -13,6 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+
 
 
 namespace ProyectoWPF
@@ -40,11 +42,12 @@ namespace ProyectoWPF
         {
             try
             {
-                var calendarios = await App.Http.GetFromJsonAsync<List<Calendario>>("calendario");
-                var profesores = await App.Http.GetFromJsonAsync<List<Profesor>>("profesores");
-                //MessageBox.Show(calendarios[0].Fecha.ToString());
-                //MessageBox.Show(profesores[0].ToString() + "");
-                NavigationService.Navigate(new InicioPage());
+                bool ok = await ApiService.LoginAsync(txtBoxUser.Text, txtBoxPassword.Text);
+
+                if (ok)
+                    NavigationService.Navigate(new InicioPage());
+                else
+                    MessageBox.Show("Usuario o contraseña incorrectos");
             }
             catch (HttpRequestException)
             {
