@@ -1,13 +1,14 @@
-import 'usuario.dart';
+import 'package:proyecto/models/profesor.dart';
 
 class LoginResponse {
   final String token;
-  final Usuario usuario;
+  final Profesor profesor;
 
-  LoginResponse({required this.token, required this.usuario});
+  LoginResponse({required this.token, required this.profesor});
 
+  // La API responde: { "token": "...", "profesor": { ... } }
   factory LoginResponse.fromJson(Map<String, dynamic> json) => LoginResponse(
-    token: json['token'],
-    usuario: Usuario.fromJson(json['usuario']),
+    token: json['token'] as String,
+    profesor: Profesor.fromJson(json['profesor'] as Map<String, dynamic>),
   );
 }

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:proyecto/routes/routes.dart';
+import 'package:proyecto/services/auth_service.dart';
 
 class LoginScreen extends StatefulWidget {
   @override
@@ -7,9 +7,47 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  String _user = '';
-  String _password = '';
-  TextEditingController _inputFieldDateController = new TextEditingController();
+  final TextEditingController _userController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  bool _cargando = false;
+
+  @override
+  void dispose() {
+    _userController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _iniciarSesion() async {
+    final usuario = _userController.text.trim();
+    final contrasenya = _passwordController.text;
+
+    if (usuario.isEmpty || contrasenya.isEmpty) {
+      _mostrarError('Rellena usuario y contraseña');
+      return;
+    }
+
+    setState(() => _cargando = true);
+    try {
+      await AuthService.login(usuario, contrasenya);
+      if (!mounted) return;
+      Navigator.pushReplacementNamed(context, 'users');
+    } on AuthException catch (e) {
+      _mostrarError(e.mensaje);
+    } catch (_) {
+      _mostrarError('Ha ocurrido un error inesperado');
+    } finally {
+      if (mounted) setState(() => _cargando = false);
+    }
+  }
+
+  void _mostrarError(String mensaje) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(mensaje)));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -30,10 +68,14 @@ class _LoginScreenState extends State<LoginScreen> {
             _crearPassword(),
             Divider(),
             TextButton(
-              onPressed: () {
-                Navigator.pushNamed(context, 'users');
-              },
-              child: Text("Iniciar sesión"),
+              onPressed: _cargando ? null : _iniciarSesion,
+              child: _cargando
+                  ? SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Text("Iniciar sesión"),
             ),
           ],
         ),
@@ -43,7 +85,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Widget _crearPassword() {
     return TextField(
+      controller: _passwordController,
       obscureText: true,
+      textInputAction: TextInputAction.done,
+      onSubmitted: (_) => _iniciarSesion(),
       decoration: InputDecoration(
         hintText: 'Contraseña',
         labelText: 'Contraseña',
@@ -51,15 +96,15 @@ class _LoginScreenState extends State<LoginScreen> {
         icon: Icon(Icons.lock),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
       ),
-      onChanged: (valor) => setState(() {
-        _password = valor;
-      }),
     );
   }
 
   Widget _crearUser() {
     return TextField(
-      keyboardType: TextInputType.emailAddress,
+      controller: _userController,
+      keyboardType: TextInputType.text,
+      textInputAction: TextInputAction.next,
+      autocorrect: false,
       decoration: InputDecoration(
         hintText: 'Usuario',
         labelText: 'Usuario',
@@ -67,9 +112,6 @@ class _LoginScreenState extends State<LoginScreen> {
         icon: Icon(Icons.person),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
       ),
-      onChanged: (valor) => setState(() {
-        _user = valor;
-      }),
     );
   }
 }
