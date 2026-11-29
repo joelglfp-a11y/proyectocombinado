@@ -23,7 +23,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Componentes APP',
       debugShowCheckedModeBanner: false,
-      initialRoute: 'login',
+      initialRoute: 'splash',
       routes: getApplicationRoutes(),
       onGenerateRoute: (RouteSettings settings) {
         print('Ruta llamada: ${settings.name}');
