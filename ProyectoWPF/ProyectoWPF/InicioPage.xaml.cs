@@ -25,7 +25,7 @@ namespace ProyectoWPF
 
         private void btnPedirDia_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.Navigate(new SolicitudPage());
+            NavigationService.Navigate(new BloqueoPage());
         }
 
         private void btnVerSolicitudes_Click(object sender, RoutedEventArgs e)

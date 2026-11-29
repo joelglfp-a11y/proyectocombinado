@@ -43,6 +43,9 @@ namespace ProyectoWPF.Models
         [JsonPropertyName("departamento")]
         public string Departamento { get; set; } = "";
 
+        [JsonPropertyName("administrador")]
+        public bool Administrador { get; set; }
+
         public override string ToString()
         {
             return $"{Nombre} {Apellidos}";

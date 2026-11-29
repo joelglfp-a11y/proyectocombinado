@@ -42,12 +42,23 @@ namespace ProyectoWPF
         {
             try
             {
-                bool ok = await ApiService.LoginAsync(txtBoxUser.Text, txtBoxPassword.Text);
+                var resultado = await ApiService.LoginAsync(
+                    txtBoxUser.Text, txtBoxPassword.Text, soloAdmin: true);
 
-                if (ok)
-                    NavigationService.Navigate(new InicioPage());
-                else
-                    MessageBox.Show("Usuario o contraseña incorrectos");
+                //MessageBox.Show($"Resultado: {resultado}");
+
+                switch (resultado)
+                {
+                    case LoginResultado.Ok:
+                        NavigationService.Navigate(new InicioPage());
+                        break;
+                    case LoginResultado.SinPermisos:
+                        MessageBox.Show("Este usuario no tiene permisos de administrador");
+                        break;
+                    default:
+                        MessageBox.Show("Usuario o contraseña incorrectos");
+                        break;
+                }
             }
             catch (HttpRequestException)
             {

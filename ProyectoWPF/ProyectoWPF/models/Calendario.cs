@@ -9,5 +9,8 @@ namespace ProyectoWPF.Models
 
         [JsonPropertyName("fecha")]
         public DateOnly Fecha { get; set; }
+
+        [JsonPropertyName("motivo")]
+        public string? Motivo { get; set; }
     }
 }
