@@ -20,4 +20,6 @@ public interface ProfesorService {
     Set<Profesor> buscarPorNombreYApellidos(String nombre, String apellidos);
     Set<Profesor> buscarPorNombreOApellidos(String nombre, String apellidos);
     Optional<Profesor> login(String usuario, String contrasenya);
+    void guardarFoto(long id, String imagenBase64, String contentType);
+    void eliminarFoto(long id);
 }
