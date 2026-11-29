@@ -3,11 +3,15 @@ package proyecto.accesoadatos.proyecto.controller;
 import proyecto.accesoadatos.proyecto.domain.Profesor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
+import static org.ietf.jgss.GSSException.UNAUTHORIZED;
 import static proyecto.accesoadatos.proyecto.controller.Response.NOT_FOUND;
 
 @RestController
@@ -69,6 +73,43 @@ public class ProfesorController {
         return new ResponseEntity<>(addedProfesor, HttpStatus.OK);
     }
 
+    @Autowired
+    private proyecto.accesoadatos.proyecto.security.JwtUtil jwtUtil;
+
+    @PostMapping("/profesoreslogin")
+    public ResponseEntity<?> login(@RequestBody Map<String, String> datos) {
+        return profesorService.login(datos.get("usuario"), datos.get("contrasenya"))
+                .<ResponseEntity<?>>map(p -> new ResponseEntity<>(
+                        Map.of("token", jwtUtil.generarToken(p), "profesor", p),
+                        HttpStatus.OK))
+                .orElseGet(() -> new ResponseEntity<>(
+                        Response.errorResonse(UNAUTHORIZED, "Credenciales incorrectas"),
+                        HttpStatus.UNAUTHORIZED));
+    }
+
+    @PostMapping("/profesoresloginadmin") // Login solo para administradores
+    public ResponseEntity<?> loginAdmin(@RequestBody Map<String, String> datos) {
+        Optional<Profesor> profesor = profesorService.login(datos.get("usuario"), datos.get("contrasenya"));
+
+        // Usuario o contraseña incorrectos -> 401
+        if (profesor.isEmpty()) {
+            return new ResponseEntity<>(
+                    Response.errorResonse(UNAUTHORIZED, "Credenciales incorrectas"),
+                    HttpStatus.UNAUTHORIZED);
+        }
+
+        // Credenciales correctas pero no es administrador -> 403
+        if (!profesor.get().isAdministrador()) {
+            return new ResponseEntity<>(
+                    Map.of("error", "El usuario no tiene permisos de administrador"),
+                    HttpStatus.FORBIDDEN);
+        }
+
+        return new ResponseEntity<>(
+                Map.of("token", jwtUtil.generarToken(profesor.get()), "profesor", profesor.get()),
+                HttpStatus.OK);
+    }
+
     @PutMapping("/profesores/{id}") //Modifica un profesor
     public ResponseEntity<Profesor> modifyProfesor(@PathVariable long id, @RequestBody Profesor newProfesor) {
         Profesor profesor = profesorService.modifyProfesor(id, newProfesor);
@@ -78,6 +119,36 @@ public class ProfesorController {
     @DeleteMapping("/profesores/{usuario}") //Borra un profesor por usuario
     public ResponseEntity<Response> deleteProfesor(@PathVariable("usuario") String usuario) {
         profesorService.deleteProfesor(usuario);
+        return new ResponseEntity<>(Response.noErrorResponse(), HttpStatus.OK);
+    }
+
+
+
+    // Body: {"imagen": "<base64>", "tipo": "image/jpeg"}  ("tipo" es opcional, por defecto image/jpeg)
+    @PutMapping("/profesores/{id}/foto") //Sube o reemplaza la foto de perfil
+    public ResponseEntity<?> subirFoto(@PathVariable long id, @RequestBody Map<String, String> datos) {
+        try {
+            profesorService.guardarFoto(id, datos.get("imagen"), datos.get("tipo"));
+            return new ResponseEntity<>(Response.noErrorResponse(), HttpStatus.OK);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        }
+    }
+
+    @GetMapping("/profesores/{id}/foto") //Devuelve la imagen ya decodificada (bytes)
+    public ResponseEntity<byte[]> getFoto(@PathVariable long id) {
+        Profesor profesor = profesorService.findById(id)
+                .orElseThrow(() -> new proyecto.accesoadatos.proyecto.exception.ProfesorNotFoundException(id));
+        if (profesor.getFotoPerfil() == null)
+            throw new proyecto.accesoadatos.proyecto.exception.ProfesorNotFoundException(id);
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType(profesor.getFotoContentType()))
+                .body(profesor.getFotoPerfil());
+    }
+
+    @DeleteMapping("/profesores/{id}/foto") //Elimina la foto de perfil
+    public ResponseEntity<Response> deleteFoto(@PathVariable long id) {
+        profesorService.eliminarFoto(id);
         return new ResponseEntity<>(Response.noErrorResponse(), HttpStatus.OK);
     }
 

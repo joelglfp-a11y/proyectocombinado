@@ -31,13 +31,13 @@ public class CalendarioServiceImpl implements CalendarioService {
     }
 
     @Override
-    public Set<Calendario> addCalendarioRango(LocalDate inicio, LocalDate fin) {
+    public Set<Calendario> addCalendarioRango(LocalDate inicio, LocalDate fin, String motivo) {
         LocalDate[] fechas;
         fechas = inicio.datesUntil(fin.plusDays(1)).toArray(LocalDate[]::new);
 
         Set<Calendario> anadidos = new LinkedHashSet<>();
         for (LocalDate fecha : fechas) {
-            anadidos.add(addCalendario(new Calendario(fecha)));
+            anadidos.add(addCalendario(new Calendario(fecha,motivo)));
         }
         return anadidos;
     }
