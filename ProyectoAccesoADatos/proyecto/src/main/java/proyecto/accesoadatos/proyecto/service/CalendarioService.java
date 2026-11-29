@@ -15,6 +15,6 @@ public interface CalendarioService {
     void deleteCalendario(LocalDate fecha);
     Set<Calendario> buscarPorFecha(LocalDate fecha);
     Set<Calendario> buscarPorFechas(LocalDate inicio, LocalDate fin);
-    Set<Calendario> addCalendarioRango(LocalDate inicio, LocalDate fin);
+    Set<Calendario> addCalendarioRango(LocalDate inicio, LocalDate fin, String motivo);
     void deleteCalendarioRango(LocalDate inicio, LocalDate fin);
     }

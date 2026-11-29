@@ -59,16 +59,17 @@ public class CalendarioController {
 
     //calendariorango?inicio=2026-10-10&fin=2026-10-20
     @PostMapping("/calendariorango") //Bloquea un rango de dias
-    public ResponseEntity<Set<Calendario>> addCalendarioRango(
+    public ResponseEntity<Set<?>> addCalendarioRango(
             @RequestParam("inicio") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
-            @RequestParam("fin") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+            @RequestParam("fin") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin,
+            @RequestParam(value = "motivo", required = false, defaultValue = "Sin especificar")  String motivo)
+    {
 
         if (inicio.isAfter(fin))
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
 
-        Set<Calendario> addedCalendarios = calendarioService.addCalendarioRango(inicio, fin);
-        return new ResponseEntity<>(addedCalendarios, HttpStatus.OK);
-    }
+        Set<Calendario> addedCalendarios = calendarioService.addCalendarioRango(inicio, fin, motivo);
+        return ResponseEntity.status(HttpStatus.CREATED).body(addedCalendarios);    }
 
     @PutMapping("/calendarios/{id}")
     public ResponseEntity<Calendario> modifyCalendario(@PathVariable long id, @RequestBody Calendario newCalendario) {

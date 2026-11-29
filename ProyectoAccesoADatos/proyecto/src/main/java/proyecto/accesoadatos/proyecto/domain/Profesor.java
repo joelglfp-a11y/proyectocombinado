@@ -1,5 +1,7 @@
 package proyecto.accesoadatos.proyecto.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 @Entity
@@ -12,7 +14,8 @@ public class Profesor {
     private long id_profesor;
     @Column(name = "usuario")
     private String usuario;
-    @Column(name = "contrasenya")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @Column(name = "contrasenya", length = 255)
     private String contrasenya;
     @Column(name = "nombre")
     private String nombre;
@@ -34,6 +37,15 @@ public class Profesor {
     private String especialidad;
     @Column(name = "departamento")
     private String departamento;
+    @JsonIgnore
+    @Lob
+    @Column(name = "foto_perfil")
+    private byte[] fotoPerfil;
+    @JsonIgnore
+    @Column(name = "foto_content_type", length = 50)
+    private String fotoContentType;
+    @Column(name = "administrador", nullable = false)
+    private boolean administrador;
 
     public Profesor() {
     }
@@ -69,6 +81,7 @@ public class Profesor {
                 ", cuerpo='" + cuerpo + '\'' +
                 ", especialidad='" + especialidad + '\'' +
                 ", departamento='" + departamento + '\'' +
+                ", administrador=" + administrador +
                 '}';
     }
 
@@ -174,5 +187,29 @@ public class Profesor {
 
     public void setDepartamento(String departamento) {
         this.departamento = departamento;
+    }
+
+    public byte[] getFotoPerfil() {
+        return fotoPerfil;
+    }
+
+    public void setFotoPerfil(byte[] fotoPerfil) {
+        this.fotoPerfil = fotoPerfil;
+    }
+
+    public String getFotoContentType() {
+        return fotoContentType;
+    }
+
+    public void setFotoContentType(String fotoContentType) {
+        this.fotoContentType = fotoContentType;
+    }
+
+    public boolean isAdministrador() {
+        return administrador;
+    }
+
+    public void setAdministrador(boolean administrador) {
+        this.administrador = administrador;
     }
 }
