@@ -1,20 +1,20 @@
 ﻿ProyectoWPF
-
+1.0.0.0
 
 winexe
 C#
 .cs
-E:\Documentos\GitHub\ProyectoWPF\ProyectoWPF\obj\Debug\net10.0-windows\
+C:\Users\dylan\Documents\GitHub\proyectocombinado\ProyectoWPF\ProyectoWPF\obj\Debug\net10.0-windows\
 ProyectoWPF
 none
 false
 TRACE;DEBUG;NET;NET10_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NET10_0_OR_GREATER;NETCOREAPP1_0_OR_GREATER;NETCOREAPP1_1_OR_GREATER;NETCOREAPP2_0_OR_GREATER;NETCOREAPP2_1_OR_GREATER;NETCOREAPP2_2_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
-E:\Documentos\GitHub\ProyectoWPF\ProyectoWPF\App.xaml
+C:\Users\dylan\Documents\GitHub\proyectocombinado\ProyectoWPF\ProyectoWPF\App.xaml
 6-669877759
 
-91147457847
-206-1309021234
+11-2082063589
+206532413414
 DiasDisponiblesPage.xaml;HistorialPage.xaml;InicioPage.xaml;LoginPage.xaml;MainWindow.xaml;SolicitudPage.xaml;
 
-False
+True
 
