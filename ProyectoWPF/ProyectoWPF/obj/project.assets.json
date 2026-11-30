@@ -8,23 +8,23 @@
     "net10.0-windows": []
   },
   "packageFolders": {
-    "C:\\Users\\Adrián\\.nuget\\packages\\": {},
+    "C:\\Users\\adrpasala\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\ProyectoWPF.csproj",
+      "projectUniqueName": "C:\\Users\\adrpasala\\Documents\\GitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\ProyectoWPF.csproj",
       "projectName": "ProyectoWPF",
-      "projectPath": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\ProyectoWPF.csproj",
-      "packagesPath": "C:\\Users\\Adrián\\.nuget\\packages\\",
-      "outputPath": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\obj\\",
+      "projectPath": "C:\\Users\\adrpasala\\Documents\\GitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\ProyectoWPF.csproj",
+      "packagesPath": "C:\\Users\\adrpasala\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\adrpasala\\Documents\\GitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\Adrián\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\adrpasala\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],

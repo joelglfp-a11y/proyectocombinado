@@ -43,7 +43,7 @@ namespace ProyectoWPF
             try
             {
                 var resultado = await ApiService.LoginAsync(
-                    txtBoxUser.Text, txtBoxPassword.Text, soloAdmin: true);
+                    txtBoxUser.Text, pwBoxPassword.Password, soloAdmin: true);
 
                 //MessageBox.Show($"Resultado: {resultado}");
 

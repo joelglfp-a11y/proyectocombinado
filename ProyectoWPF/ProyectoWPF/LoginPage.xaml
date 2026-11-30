@@ -10,11 +10,11 @@
 
     <Grid>
         <Button Content="Iniciar Sesión" HorizontalAlignment="Left" Margin="342,487,0,0" VerticalAlignment="Top" Click="Button_Click" Width="212"/>
-        <TextBox x:Name="txtBoxPassword" HorizontalAlignment="Left" Margin="376,381,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="144" TextChanged="TextBox_TextChanged_1"/>
         <TextBox x:Name="txtBoxUser" HorizontalAlignment="Left" Margin="376,320,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="144" TextChanged="TextBox_TextChanged"/>
         <Label Content="Usuario" HorizontalAlignment="Left" Margin="376,289,0,0" VerticalAlignment="Top"/>
         <Label Content="Contraseña" HorizontalAlignment="Left" Margin="376,350,0,0" VerticalAlignment="Top"/>
         <Image HorizontalAlignment="Left" Height="269" Margin="316,46,0,0" VerticalAlignment="Top" Width="302" Source="/img/LogoApp.png" Stretch="None"/>
+        <PasswordBox x:Name="pwBoxPassword" HorizontalAlignment="Left" Margin="376,388,0,0" VerticalAlignment="Top" Width="144"/>
 
     </Grid>
 </Page>

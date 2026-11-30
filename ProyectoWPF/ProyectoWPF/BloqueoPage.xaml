@@ -38,7 +38,7 @@
             </Calendar.CalendarDayButtonStyle>
             <Calendar.RenderTransform>
                 <TransformGroup>
-                    <ScaleTransform ScaleX="2" ScaleY="2"/>
+                    <ScaleTransform ScaleX="1.75" ScaleY="1.75"/>
                     <SkewTransform/>
                     <RotateTransform/>
                     <TranslateTransform/>

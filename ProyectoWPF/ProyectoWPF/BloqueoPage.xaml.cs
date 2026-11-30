@@ -13,26 +13,22 @@ using ProyectoWPF.Services;
 
 namespace ProyectoWPF
 {
-    /// <summary>
-    /// Lógica de interacción para BloqueoPage.xaml
-    /// </summary>
     public partial class BloqueoPage : Page
     {
         private static readonly Brush ColorBloqueado = new SolidColorBrush(Color.FromRgb(50, 50, 50));
         private static readonly Brush ColorSeleccionado = Brushes.LightCoral;
 
-        // Días que ya están bloqueados en la API
+        // Dias ya bloqueados en la api
         private readonly HashSet<DateOnly> bloqueados = new HashSet<DateOnly>();
 
-        // Días seleccionados ahora mismo (siempre ordenados y seguidos)
+        // Seleccion de dia
         private readonly List<DateOnly> seleccion = new List<DateOnly>();
 
         public BloqueoPage()
         {
             InitializeComponent();
 
-            // El calendario reutiliza sus botones al cambiar de mes,
-            // así que repintamos cada vez que se redibuja
+            // Se pinta cada vez que se actualiza
             calendario.LayoutUpdated += (s, e) => PintarDias(calendario);
         }
 
@@ -41,7 +37,7 @@ namespace ProyectoWPF
             NavigationService.Navigate(new InicioPage());
         }
 
-        // Al abrir la pantalla carga los días que ya están bloqueados
+        // Cargar los dias ya bloqueados
         private async void Page_Loaded(object sender, RoutedEventArgs e)
         {
             try
@@ -60,7 +56,6 @@ namespace ProyectoWPF
             }
         }
 
-        // Clic en un día del calendario
         private async void Dia_Click(object sender, MouseButtonEventArgs e)
         {
             if (((FrameworkElement)sender).DataContext is not DateTime fecha)
@@ -69,8 +64,7 @@ namespace ProyectoWPF
             DateOnly dia = DateOnly.FromDateTime(fecha);
             lblAdvertencia.Content = "";
 
-            // Los días bloqueados no se pueden seleccionar,
-            // pero con doble clic se puede borrar su bloqueo
+            // doble click para borrar bloqueo
             if (bloqueados.Contains(dia))
             {
                 if (e.ClickCount == 2)
@@ -155,7 +149,7 @@ namespace ProyectoWPF
             }
         }
 
-        // Pregunta si se quiere borrar el bloqueo de un día y, si se confirma, lo borra en la API
+        // Borrar bloqueo
         private async Task BorrarBloqueo(DateOnly dia)
         {
             var confirmacion = MessageBox.Show("¿Borrar bloqueo?", "Confirmar",
@@ -183,7 +177,6 @@ namespace ProyectoWPF
             }
         }
 
-        // Actualiza el texto de días seleccionados, el botón y los colores
         private void ActualizarPantalla()
         {
             if (seleccion.Count == 0)
@@ -197,7 +190,6 @@ namespace ProyectoWPF
             PintarDias(calendario);
         }
 
-        // Recorre los botones de día del calendario y les pone el color que toque
         private void PintarDias(DependencyObject padre)
         {
             int hijos = VisualTreeHelper.GetChildrenCount(padre);
