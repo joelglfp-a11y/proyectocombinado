@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
@@ -12,7 +13,7 @@ class ApiConfig {
   // El móvil y el PC tienen que estar en la misma wifi.
   // Emulador Android: 'http://10.0.2.2:8080'
   // App de Windows:   'http://localhost:8080'
-  static const String baseUrl = 'http://192.168.1.144:8080';
+  static const String baseUrl = 'http://10.0.2.2:8080';
 }
 
 class AuthException implements Exception {
@@ -141,6 +142,83 @@ class AuthService {
       return DateTime.now().add(const Duration(seconds: 30)).isAfter(caduca);
     } catch (_) {
       return true;
+    }
+  }
+
+  static Future<void> subirFoto(int id, Uint8List imagen, String tipo) async {
+    try {
+      final res = await http
+          .put(
+            Uri.parse('${ApiConfig.baseUrl}/profesores/$id/foto'),
+            headers: headers,
+            body: jsonEncode({'imagen': base64Encode(imagen), 'tipo': tipo}),
+          )
+          .timeout(const Duration(seconds: 15));
+
+      if (res.statusCode == 401) {
+        print('ERROR 401: Token rechazado');
+        print('Token disponible: ${_token != null}');
+        print('Token vacío: ${_token?.isEmpty}');
+        print('Respuesta servidor: ${res.body}');
+
+        throw AuthException('Spring Boot ha rechazado el token JWT');
+      }
+    } on TimeoutException {
+      throw AuthException('El servidor no responde');
+    } on SocketException {
+      throw AuthException('No se pudo conectar con el servidor');
+    } on http.ClientException {
+      throw AuthException('No se pudo conectar con el servidor');
+    }
+  }
+
+  static Future<Uint8List?> obtenerFoto(int id) async {
+    try {
+      final res = await http
+          .get(
+            Uri.parse('${ApiConfig.baseUrl}/profesores/$id/foto'),
+            headers: headers,
+          )
+          .timeout(const Duration(seconds: 15));
+
+      if (res.statusCode == 404) {
+        return null;
+      }
+
+      if (res.statusCode == 401) {
+        await cerrarSesion();
+        throw AuthException('La sesión ha caducado');
+      }
+
+      if (res.statusCode == 200) {
+        return res.bodyBytes;
+      }
+
+      throw AuthException('Error al cargar la fotografía (${res.statusCode})');
+    } on TimeoutException {
+      throw AuthException('El servidor no responde');
+    } on SocketException {
+      throw AuthException('No se pudo conectar con el servidor');
+    } on http.ClientException {
+      throw AuthException('No se pudo conectar con el servidor');
+    }
+  }
+
+  static Future<void> eliminarFoto(int id) async {
+    final res = await http
+        .delete(
+          Uri.parse('${ApiConfig.baseUrl}/profesores/$id/foto'),
+          headers: headers,
+        )
+        .timeout(const Duration(seconds: 15));
+
+    if (res.statusCode == 401) {
+      await cerrarSesion();
+      throw AuthException('La sesión ha caducado');
+    }
+
+    if (res.statusCode != 200) {
+      throw AuthException('Error al eliminar la fotografía');
     }
   }
 }
