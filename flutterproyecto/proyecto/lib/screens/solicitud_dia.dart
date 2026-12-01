@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:proyecto/providers/bloqueo_calendario.dart';
+import 'package:proyecto/widgets/app_navigation_bar.dart';
 
 class SolicitudDiaScreen extends StatefulWidget {
   const SolicitudDiaScreen({super.key});
@@ -143,6 +144,7 @@ class _SolicitudDiaScreenState extends State<SolicitudDiaScreen> {
           ),
         ),
       ),
+      bottomNavigationBar: const AppNavigationBar(indiceActual: 1),
     );
   }
 }
