@@ -6,6 +6,7 @@
       xmlns:local="clr-namespace:ProyectoWPF"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
+      Background="{StaticResource AzulOscuro}"
       Title="BloqueoPage" Loaded="Page_Loaded">
 
     <Grid>
@@ -49,10 +50,10 @@
         <Label x:Name="lblAdvertencia" Content="" HorizontalAlignment="Left" Margin="435,54,0,0" VerticalAlignment="Top" Width="331"/>
         <Label x:Name="DiasSeleccionados" Content="Días seleccionados:" HorizontalAlignment="Left" Margin="435,79,0,0" VerticalAlignment="Top" FontSize="16"/>
         <TextBox x:Name="txtboxDias" HorizontalAlignment="Left" Margin="435,114,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="331" IsEnabled="False"/>
-        <Label x:Name="MotivoBloqueo" Content="Motivo del bloqueo:" HorizontalAlignment="Left" Margin="435,149,0,0" VerticalAlignment="Top" FontSize="16"/>
-        <TextBox x:Name="txtboxMotivo" HorizontalAlignment="Left" Margin="435,184,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="331" Height="98"/>
-        <Button x:Name="btnConfirmar" Content="Confirmar" HorizontalAlignment="Left" Margin="551,385,0,0" VerticalAlignment="Top" FontSize="20" FontWeight="Bold" Width="153" Click="btnConfirmar_Click" IsEnabled="False"/>
-        <Button x:Name="ButtonBack" Content="3" HorizontalAlignment="Left" Margin="435,380,0,0" VerticalAlignment="Top" FontFamily="Webdings" FontSize="36" Width="88" Click="ButtonBack_Click"/>
+        <Label x:Name="MotivoBloqueo" Content="Motivo del bloqueo:" HorizontalAlignment="Left" Margin="435,155,0,0" VerticalAlignment="Top" FontSize="16"/>
+        <TextBox x:Name="txtboxMotivo" HorizontalAlignment="Left" Margin="435,190,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="331" Height="98"/>
+        <Button x:Name="ButtonBack" Content="3" Style="{StaticResource BotonVolver}" HorizontalAlignment="Left" Margin="435,380,0,0" VerticalAlignment="Top" FontFamily="Webdings" FontSize="36" Width="88" Height="45" Click="ButtonBack_Click"/>
+        <Button x:Name="btnConfirmar" Content="Confirmar" HorizontalAlignment="Left" Margin="596,380,0,0" VerticalAlignment="Top" Width="170" Height="45" Click="btnConfirmar_Click" IsEnabled="False"/>
 
     </Grid>
 </Page>

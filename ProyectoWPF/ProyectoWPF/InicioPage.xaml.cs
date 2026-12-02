@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ProyectoWPF.Services;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -21,6 +22,17 @@ namespace ProyectoWPF
         public InicioPage()
         {
             InitializeComponent();
+
+            var profesor = ApiService.ProfesorActual;
+
+            if (profesor != null)
+            {
+                lblSesion.Content = "Bienvenido " + profesor.Nombre + " " + profesor.Apellidos;
+            }
+            else
+            {
+                lblSesion.Content = "Sesión no iniciada";
+            }
         }
 
         private void btnPedirDia_Click(object sender, RoutedEventArgs e)

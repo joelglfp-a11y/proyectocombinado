@@ -1,0 +1,182 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ===== PALETA: 2 azules, 2 morados y blanco ===== -->
+    <SolidColorBrush x:Key="AzulOscuro" Color="#1E1B4B"/>
+    <SolidColorBrush x:Key="AzulClaro" Color="#6366F1"/>
+    <SolidColorBrush x:Key="MoradoOscuro" Color="#2E2A6B"/>
+    <SolidColorBrush x:Key="MoradoClaro" Color="#8B5CF6"/>
+    <SolidColorBrush x:Key="Blanco" Color="#FFFFFF"/>
+
+    <!-- ===== FUENTE ===== -->
+    <FontFamily x:Key="Fuente">Cascadia Code, Consolas</FontFamily>
+
+    <!-- ===== LABEL ===== -->
+    <Style TargetType="Label">
+        <Setter Property="FontFamily" Value="{StaticResource Fuente}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{StaticResource Blanco}"/>
+    </Style>
+
+    <!-- ===== BOTON PRINCIPAL ===== -->
+    <Style TargetType="Button">
+        <Setter Property="FontFamily" Value="{StaticResource Fuente}"/>
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{StaticResource Blanco}"/>
+        <Setter Property="Background" Value="{StaticResource AzulClaro}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="8,2"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="6">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                          Margin="{TemplateBinding Padding}" RecognizesAccessKey="True"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Opacity" Value="0.85"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Opacity" Value="0.7"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.5"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ===== BOTON DE VOLVER ===== -->
+    <Style x:Key="BotonVolver" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="{StaticResource MoradoClaro}"/>
+    </Style>
+
+    <!-- ===== TEXTBOX ===== -->
+    <Style TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{StaticResource Fuente}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{StaticResource Blanco}"/>
+        <Setter Property="CaretBrush" Value="{StaticResource Blanco}"/>
+        <Setter Property="Background" Value="{StaticResource MoradoOscuro}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource MoradoClaro}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="6"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="6">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter Property="BorderBrush" Value="{StaticResource Blanco}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.5"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ===== PASSWORDBOX ===== -->
+    <Style TargetType="PasswordBox">
+        <Setter Property="FontFamily" Value="{StaticResource Fuente}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{StaticResource Blanco}"/>
+        <Setter Property="CaretBrush" Value="{StaticResource Blanco}"/>
+        <Setter Property="Background" Value="{StaticResource MoradoOscuro}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource MoradoClaro}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="6"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="PasswordBox">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="6">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter Property="BorderBrush" Value="{StaticResource Blanco}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.5"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ===== CALENDARIO: tarjeta clara con borde morado y texto oscuro ===== -->
+    <Style TargetType="Calendar">
+        <Setter Property="FontFamily" Value="{StaticResource Fuente}"/>
+        <Setter Property="Foreground" Value="{StaticResource AzulOscuro}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource MoradoClaro}"/>
+        <Setter Property="BorderThickness" Value="2"/>
+    </Style>
+
+    <!-- ===== DATAGRID ===== -->
+    <Style TargetType="DataGrid">
+        <Setter Property="FontFamily" Value="{StaticResource Fuente}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{StaticResource Blanco}"/>
+        <Setter Property="Background" Value="{StaticResource MoradoOscuro}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource MoradoClaro}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource MoradoClaro}"/>
+        <Setter Property="HeadersVisibility" Value="Column"/>
+        <Setter Property="RowHeaderWidth" Value="0"/>
+    </Style>
+
+    <!-- Cabecera de columna -->
+    <Style TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="{StaticResource AzulClaro}"/>
+        <Setter Property="Foreground" Value="{StaticResource Blanco}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Padding" Value="8,6"/>
+        <Setter Property="BorderBrush" Value="{StaticResource MoradoClaro}"/>
+        <Setter Property="BorderThickness" Value="0,0,1,0"/>
+    </Style>
+
+    <!-- Fila -->
+    <Style TargetType="DataGridRow">
+        <Setter Property="Background" Value="{StaticResource MoradoOscuro}"/>
+        <Setter Property="Foreground" Value="{StaticResource Blanco}"/>
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{StaticResource MoradoClaro}"/>
+                <Setter Property="Foreground" Value="{StaticResource Blanco}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Celda: transparente para que se vea el color de la fila -->
+    <Style TargetType="DataGridCell">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource Blanco}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="6,4"/>
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Setter Property="Foreground" Value="{StaticResource Blanco}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+</ResourceDictionary>

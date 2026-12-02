@@ -1,4 +1,4 @@
-﻿<Page x:Class="ProyectoWPF.DiasDisponiblesPage"
+<Page x:Class="ProyectoWPF.DiasDisponiblesPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -6,21 +6,51 @@
       xmlns:local="clr-namespace:ProyectoWPF"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="DiasDisponiblesPage">
+      Background="{StaticResource AzulOscuro}"
+      Title="DiasDisponiblesPage" Loaded="Page_Loaded">
 
     <Grid>
-        <Label Content="Días disponibles" HorizontalAlignment="Left" Margin="27,40,0,0" VerticalAlignment="Top" FontSize="24" FontWeight="Bold"/>
-        <Calendar HorizontalAlignment="Left" Margin="422,0,0,0" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+        <Calendar x:Name="calendario" SelectionMode="None" HorizontalAlignment="Left" Margin="124,123,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5">
+            <!-- Estilo mínimo del día: solo permite pintar el fondo y capturar el clic -->
+            <Calendar.CalendarDayButtonStyle>
+                <Style TargetType="CalendarDayButton">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Width" Value="26"/>
+                    <Setter Property="Height" Value="24"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="CalendarDayButton">
+                                <Border Background="{TemplateBinding Background}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <EventSetter Event="PreviewMouseLeftButtonDown" Handler="Dia_Click"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsInactive" Value="True">
+                            <Setter Property="Foreground" Value="Gray"/>
+                        </Trigger>
+                        <Trigger Property="IsToday" Value="True">
+                            <Setter Property="FontWeight" Value="Bold"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Calendar.CalendarDayButtonStyle>
             <Calendar.RenderTransform>
                 <TransformGroup>
-                    <ScaleTransform ScaleX="2" ScaleY="2"/>
+                    <ScaleTransform ScaleX="1.75" ScaleY="1.75"/>
                     <SkewTransform/>
                     <RotateTransform/>
                     <TranslateTransform/>
                 </TransformGroup>
             </Calendar.RenderTransform>
         </Calendar>
-        <Button Content="3" HorizontalAlignment="Left" Margin="27,374,0,0" VerticalAlignment="Top" Height="25" Width="68" RenderTransformOrigin="0.502,0.567" Click="Button_Click" FontFamily="Webdings" FontSize="22"/>
+        <Label x:Name="Titulo" Content="Días disponibles" HorizontalAlignment="Left" Margin="435,7,0,0" VerticalAlignment="Top" FontSize="24" FontWeight="Bold"/>
+        <Label x:Name="lblEstado" HorizontalAlignment="Left" Margin="435,79,0,0" VerticalAlignment="Top" Width="331" Height="200" FontSize="16">
+            <TextBlock x:Name="txtEstado" TextWrapping="Wrap" Text="Selecciona un día para ver su estado"/>
+        </Label>
+        <Button x:Name="ButtonBack" Content="3" Style="{StaticResource BotonVolver}" HorizontalAlignment="Left" Margin="435,380,0,0" VerticalAlignment="Top" FontFamily="Webdings" FontSize="36" Width="88" Height="45" Click="ButtonBack_Click"/>
 
     </Grid>
 </Page>
