@@ -1,8 +1,6 @@
 # Documentación del proyecto
 ## Nombre del proyecto
 **Administrador de dias moscosos**
-## Empresa cliente
-**EcoTec Servicios**
 ## Equipo
 - Adrián Pastor
 - Dylan Aguilar
