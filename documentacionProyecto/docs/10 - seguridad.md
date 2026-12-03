@@ -2,7 +2,7 @@
 ## Seguridad del proyecto
 
 # Sistema de autenticación.
-
+Hemos usado un token temporal que permite controlar y gestionar el acceso de los usuarios a la aplicación. Con el token se le permite al usuario acceder a todas las funcionalidades que le permita su rol.
 
 # Gestión de usuarios y contraseñas.
 De momento no hay una manera implementada de crear los usuarios en ninguna de las dos aplicaciones, pero a futuro está pensada para ser añadida en la aplicacion de escritorio, para que sean los administradores los que gestionen los usuarios.
