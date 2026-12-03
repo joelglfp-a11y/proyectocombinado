@@ -5,11 +5,8 @@ import 'package:provider/provider.dart';
 import 'package:proyecto/providers/theme_provider.dart';
 import 'package:proyecto/services/auth_service.dart';
 import 'package:proyecto/widgets/app_navigation_bar.dart';
-<<<<<<< HEAD
-=======
 import 'package:proyecto/widgets/dato_perfil.dart';
 import 'package:proyecto/widgets/editar_perfil_usuario.dart';
->>>>>>> a2f797d60690e2375be4f2ac69c75ef00419906b
 
 class InfoUsuario extends StatefulWidget {
   const InfoUsuario({super.key});
@@ -130,11 +127,7 @@ class _InfoUsuarioState extends State<InfoUsuario> {
           ],
         ),
       ),
-<<<<<<< HEAD
       bottomNavigationBar: const AppNavigationBar(indiceActual: 1), // home
-=======
-      bottomNavigationBar: const AppNavigationBar(indiceActual: 2),
->>>>>>> a2f797d60690e2375be4f2ac69c75ef00419906b
     );
   }
 }
