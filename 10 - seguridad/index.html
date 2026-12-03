@@ -681,6 +681,20 @@
 
 <h1 id="10-seguridad">10 Seguridad</h1>
 <h2 id="seguridad-del-proyecto">Seguridad del proyecto</h2>
+<h1 id="sistema-de-autenticacion">Sistema de autenticación.</h1>
+<h1 id="gestion-de-usuarios-y-contrasenas">Gestión de usuarios y contraseñas.</h1>
+<p>De momento no hay una manera implementada de crear los usuarios en ninguna de las dos aplicaciones, pero a futuro está pensada para ser añadida en la aplicacion de escritorio, para que sean los administradores los que gestionen los usuarios.
+Los usuarios y contraseñas se añaden manualmente en la base de datos, una vez introducidas se encriptan mediante un hash.</p>
+<h1 id="control-de-permisos">Control de permisos.</h1>
+<p>A los datos vulnerables solo pueden acceder o los administradores o los usuarios (exclusivamente sus propios datos). Nunca se podrá ver la contraseña, ya que está encriptada. Los usuarios basicos no tienen permiso a editar nada de la API, más allá de algunos parametros de su propio usuario.</p>
+<h1 id="proteccion-frente-a-accesos-no-autorizados">Protección frente a accesos no autorizados.</h1>
+<p>Si un usuario basico trata de iniciar sesion en la aplicacion de escritorio no le será posible, ya que cuenta con un login especifico que valida si tiene permisos de administrador, por ende, no será posible.</p>
+<h1 id="proteccion-de-informacion-sensible">Protección de información sensible.</h1>
+<p>La información sensible, está protegida dentro de la base de datos local. La contraseña, además, está cifrada mediante hash. Si en algun futuro consideramos que otros parametros deben ser cifrados asi serán.</p>
+<h1 id="copias-de-seguridad">Copias de seguridad.</h1>
+<p>Se realizan manualmente desde el ordenador donde esté alojada la base de datos. A futuro podriamos añadir una funcion para realizar copias de seguridad de manera sencilla.</p>
+<h1 id="cumplimiento-de-la-normativa-de-proteccion-de-datos-aplicable-rgpd-y-lopdgdd-cuando-corresponda">Cumplimiento de la normativa de protección de datos aplicable (RGPD y LOPDGDD, cuando corresponda).</h1>
+<p>Sí se cumplen las normativas de proteccion de datos (menos por pedir los datos estrictamente necesarios, pero se podrá solucionar a futuro). La aplicacion cuenta con seguridad, confidencialidad (solo los propios usuarios o administradores pueden acceder a ellos) y se usarán unicamente con los fines establecidos por el proyecto.</p>
 
 
 
