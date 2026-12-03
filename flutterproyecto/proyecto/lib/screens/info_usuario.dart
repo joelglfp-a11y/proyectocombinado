@@ -5,6 +5,7 @@ import 'package:proyecto/providers/theme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:proyecto/services/auth_service.dart';
+import 'package:proyecto/widgets/app_navigation_bar.dart';
 
 class InfoUsuario extends StatefulWidget {
   @override
@@ -322,6 +323,7 @@ class _InfoUsuarioState extends State<InfoUsuario> {
           ],
         ),
       ),
+      bottomNavigationBar: const AppNavigationBar(indiceActual: 1), // home
     );
   }
 }

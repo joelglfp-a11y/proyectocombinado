@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
+import 'package:proyecto/widgets/app_navigation_bar.dart';
 
 class UsuariosScreen extends StatelessWidget {
   @override
@@ -115,6 +116,7 @@ class UsuariosScreen extends StatelessWidget {
           ),
         ],
       ),
+      bottomNavigationBar: const AppNavigationBar(indiceActual: 0), // home
     );
   }
 }

@@ -3,6 +3,9 @@ package proyecto.accesoadatos.proyecto.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+
+import java.sql.Types;
 
 @Entity
 @Table(name="Profesor")
@@ -39,7 +42,8 @@ public class Profesor {
     private String departamento;
     @JsonIgnore
     @Lob
-    @Column(name = "foto_perfil")
+    @JdbcTypeCode(Types.LONGVARBINARY)
+    @Column(name = "foto_perfil", length = 16777215)
     private byte[] fotoPerfil;
     @JsonIgnore
     @Column(name = "foto_content_type", length = 50)
