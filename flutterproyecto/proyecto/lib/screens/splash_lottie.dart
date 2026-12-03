@@ -7,12 +7,14 @@ class SplashLottie extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFEEEEEE), // igual que tu splash nativo
+      backgroundColor: const Color(0xFFEEEEEE),
       body: SizedBox.expand(
         child: Lottie.asset(
           'assets/Splash_Screen_json.json',
           repeat: false,
-          fit: BoxFit.contain,
+          fit: BoxFit.cover, // antes: BoxFit.contain
+          width: double.infinity,
+          height: double.infinity,
           onLoaded: (composition) {
             Future.delayed(composition.duration, () {
               if (!context.mounted) return;
