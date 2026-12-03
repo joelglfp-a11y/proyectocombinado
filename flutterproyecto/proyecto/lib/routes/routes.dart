@@ -7,8 +7,7 @@ import 'package:proyecto/screens/usuarios_screen.dart';
 import 'package:proyecto/screens/info_usuario.dart';
 import 'package:proyecto/screens/solicitud_dia.dart';
 import 'package:proyecto/screens/splash_lottie.dart';
-
-//import 'package:componentes/src/pages/input_page.dart';
+import 'package:proyecto/widgets/pantalla_pendiente.dart';
 
 Map<String, WidgetBuilder> getApplicationRoutes() {
   return <String, WidgetBuilder>{
@@ -16,15 +15,15 @@ Map<String, WidgetBuilder> getApplicationRoutes() {
     'alert': (BuildContext context) => AlertPage(),
     'inputs': (BuildContext context) => InputPage(),
     'login': (BuildContext context) => LoginScreen(),
-    'users': (BuildContext context) => UsuariosScreen(),
-    'infoUsuario': (BuildContext context) => InfoUsuario(),
-    'solicitudDia': (BuildContext context) => SolicitudDiaScreen(),
+    'users': (BuildContext context) => const UsuariosScreen(),
+    'infoUsuario': (BuildContext context) => const InfoUsuario(),
+    'solicitudDia': (BuildContext context) => const SolicitudDiaScreen(),
     'splash': (BuildContext context) => const SplashLottie(),
-    /*'avatar': (BuildContext context) => AvatarPage(),
-    'card': (BuildContext context) => CardPage(),
-    'animatedContainer': (BuildContext context) => AnimatedContainerPage(),
-    
-    'slider': (BuildContext context) => SliderPage(),
-    'list': (BuildContext context) => ListaPage(),*/
+    'horarioProfesor': (BuildContext context) =>
+        const PantallaPendiente(titulo: 'Horario profesor'),
+    'horarioCurso': (BuildContext context) =>
+        const PantallaPendiente(titulo: 'Horario curso'),
+    'diasMoscosos': (BuildContext context) =>
+        const PantallaPendiente(titulo: 'Días moscosos'),
   };
 }

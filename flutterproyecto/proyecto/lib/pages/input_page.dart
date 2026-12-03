@@ -15,9 +15,7 @@ class _InputPageState extends State<InputPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Inputs de texto'),
-      ),
+      appBar: AppBar(title: Text('Inputs de texto')),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 10, vertical: 2),
         children: [
@@ -31,7 +29,7 @@ class _InputPageState extends State<InputPage> {
           Divider(),
           _crearDropwdown(),
           Divider(),
-          _crearPersona()
+          _crearPersona(),
         ],
       ),
     );
@@ -41,13 +39,14 @@ class _InputPageState extends State<InputPage> {
     return TextField(
       textCapitalization: TextCapitalization.sentences,
       decoration: InputDecoration(
-          counter: Text('Letras ${_nombre.length}'),
-          hintText: 'Nombre de la persona',
-          labelText: 'Nombre',
-          helperText: 'Sólo es el nombre',
-          suffixIcon: Icon(Icons.accessibility),
-          icon: Icon(Icons.account_circle),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(20))),
+        counter: Text('Letras ${_nombre.length}'),
+        hintText: 'Nombre de la persona',
+        labelText: 'Nombre',
+        helperText: 'Sólo es el nombre',
+        suffixIcon: Icon(Icons.accessibility),
+        icon: Icon(Icons.account_circle),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
+      ),
       onChanged: (valor) {
         setState(() {
           _nombre = valor;
@@ -65,32 +64,34 @@ class _InputPageState extends State<InputPage> {
 
   Widget _crearEmail() {
     return TextField(
-        keyboardType: TextInputType.emailAddress,
-        decoration: InputDecoration(
-            hintText: 'Email',
-            labelText: 'Email',
-            suffixIcon: Icon(Icons.alternate_email),
-            icon: Icon(Icons.email),
-            border:
-                OutlineInputBorder(borderRadius: BorderRadius.circular(20))),
-        onChanged: (valor) => setState(() {
-              _email = valor;
-            }));
+      keyboardType: TextInputType.emailAddress,
+      decoration: InputDecoration(
+        hintText: 'Email',
+        labelText: 'Email',
+        suffixIcon: Icon(Icons.alternate_email),
+        icon: Icon(Icons.email),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
+      ),
+      onChanged: (valor) => setState(() {
+        _email = valor;
+      }),
+    );
   }
 
   Widget _crearPassword() {
     return TextField(
-        obscureText: true,
-        decoration: InputDecoration(
-            hintText: 'Password',
-            labelText: 'Password',
-            suffixIcon: Icon(Icons.lock_open),
-            icon: Icon(Icons.lock),
-            border:
-                OutlineInputBorder(borderRadius: BorderRadius.circular(20))),
-        onChanged: (valor) => setState(() {
-              _email = valor;
-            }));
+      obscureText: true,
+      decoration: InputDecoration(
+        hintText: 'Password',
+        labelText: 'Password',
+        suffixIcon: Icon(Icons.lock_open),
+        icon: Icon(Icons.lock),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
+      ),
+      onChanged: (valor) => setState(() {
+        _email = valor;
+      }),
+    );
   }
 
   Widget _crearFecha(BuildContext context) {
@@ -98,11 +99,12 @@ class _InputPageState extends State<InputPage> {
       enableInteractiveSelection: false,
       controller: _inputFieldDateController,
       decoration: InputDecoration(
-          hintText: 'Fecha de nacimiento',
-          labelText: 'Fecha de nacimiento',
-          suffixIcon: Icon(Icons.perm_contact_calendar),
-          icon: Icon(Icons.calendar_today),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(20))),
+        hintText: 'Fecha de nacimiento',
+        labelText: 'Fecha de nacimiento',
+        suffixIcon: Icon(Icons.perm_contact_calendar),
+        icon: Icon(Icons.calendar_today),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
+      ),
       onTap: () {
         FocusScope.of(context).requestFocus(new FocusNode());
         _selectDate(context);
@@ -112,10 +114,11 @@ class _InputPageState extends State<InputPage> {
 
   _selectDate(BuildContext context) async {
     DateTime? picked = await showDatePicker(
-        context: context,
-        initialDate: DateTime.now(),
-        firstDate: DateTime(2018),
-        lastDate: DateTime(2030));
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2018),
+      lastDate: DateTime(2030),
+    );
     if (picked != null) {
       setState(() {
         _fecha = picked.toString();
@@ -127,10 +130,7 @@ class _InputPageState extends State<InputPage> {
   List<DropdownMenuItem<String>> getOpcionesDropdown() {
     List<DropdownMenuItem<String>> lista = [];
     _hobbies.forEach((element) {
-      lista.add(DropdownMenuItem(
-        child: Text(element),
-        value: element,
-      ));
+      lista.add(DropdownMenuItem(child: Text(element), value: element));
     });
     return lista;
   }
