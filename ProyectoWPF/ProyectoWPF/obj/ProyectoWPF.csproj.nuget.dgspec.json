@@ -1,7 +1,6 @@
 {
   "format": 1,
   "restore": {
-<<<<<<< HEAD
     "C:\\Users\\dylan\\Documents\\GitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\ProyectoWPF.csproj": {}
   },
   "projects": {
@@ -13,29 +12,12 @@
         "projectPath": "C:\\Users\\dylan\\Documents\\GitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\ProyectoWPF.csproj",
         "packagesPath": "C:\\Users\\dylan\\.nuget\\packages\\",
         "outputPath": "C:\\Users\\dylan\\Documents\\GitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\obj\\",
-=======
-    "C:\\Users\\adrpasala\\Documents\\GitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\ProyectoWPF.csproj": {}
-  },
-  "projects": {
-    "C:\\Users\\adrpasala\\Documents\\GitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\ProyectoWPF.csproj": {
-      "version": "1.0.0",
-      "restore": {
-        "projectUniqueName": "C:\\Users\\adrpasala\\Documents\\GitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\ProyectoWPF.csproj",
-        "projectName": "ProyectoWPF",
-        "projectPath": "C:\\Users\\adrpasala\\Documents\\GitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\ProyectoWPF.csproj",
-        "packagesPath": "C:\\Users\\adrpasala\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\adrpasala\\Documents\\GitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\obj\\",
->>>>>>> DevelopWPF
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-<<<<<<< HEAD
           "C:\\Users\\dylan\\AppData\\Roaming\\NuGet\\NuGet.Config",
-=======
-          "C:\\Users\\adrpasala\\AppData\\Roaming\\NuGet\\NuGet.Config",
->>>>>>> DevelopWPF
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],

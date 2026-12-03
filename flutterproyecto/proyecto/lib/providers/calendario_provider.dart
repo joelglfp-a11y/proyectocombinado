@@ -1,30 +1,49 @@
 import 'package:flutter/material.dart';
+import 'package:proyecto/models/calendario.dart';
 import 'package:proyecto/models/rango_bloqueo.dart';
+import 'package:proyecto/services/calendario_service.dart';
 
 class CalendarioProvider extends ChangeNotifier {
+  final CalendarioService _servicio = CalendarioService();
+
   List<RangoBloqueo> _bloqueos = [];
   bool cargando = false;
   String? error;
 
   List<RangoBloqueo> get bloqueos => List.unmodifiable(_bloqueos);
 
-  bool estaBloqueado(DateTime dia) =>
-      _bloqueos.any((r) => !dia.isBefore(r.inicio) && !dia.isAfter(r.fin));
+  bool estaBloqueado(DateTime dia) {
+    return _bloqueos.any((rango) {
+      final fecha = DateTime(dia.year, dia.month, dia.day);
+      final inicio = DateTime(
+        rango.inicio.year,
+        rango.inicio.month,
+        rango.inicio.day,
+      );
+      final fin = DateTime(rango.fin.year, rango.fin.month, rango.fin.day);
+
+      return !fecha.isBefore(inicio) && !fecha.isAfter(fin);
+    });
+  }
 
   Future<void> cargarBloqueos() async {
     cargando = true;
     error = null;
     notifyListeners();
+
     try {
-      // Aquí irá la llamada a la API. De momento, datos de prueba:
-      _bloqueos = [
-        RangoBloqueo(DateTime.utc(2026, 12, 24), DateTime.utc(2027, 1, 6)),
-        RangoBloqueo.dia(DateTime.utc(2026, 12, 31)),
-        RangoBloqueo.dia(DateTime.utc(2027, 2, 14)),
-      ];
+      final List<Calendario> datos = await _servicio.obtenerBloqueos(
+        inicio: DateTime(2025, 1, 1),
+        fin: DateTime(2030, 12, 31),
+      );
+
+      _bloqueos = datos.map((bloqueo) {
+        return RangoBloqueo.dia(bloqueo.fecha);
+      }).toList();
     } catch (e) {
       error = 'No se pudieron cargar los bloqueos';
     }
+
     cargando = false;
     notifyListeners();
   }

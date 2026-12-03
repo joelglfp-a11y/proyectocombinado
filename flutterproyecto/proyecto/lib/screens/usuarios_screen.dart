@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:proyecto/services/auth_service.dart';
+import 'package:proyecto/providers/calendario_provider.dart';
 import 'package:proyecto/widgets/app_navigation_bar.dart';
 import 'package:proyecto/widgets/avatar_usuario.dart';
 import 'package:proyecto/widgets/boton_menu.dart';
+import 'package:proyecto/widgets/estado_carga.dart';
 
 class UsuariosScreen extends StatefulWidget {
   const UsuariosScreen({super.key});
@@ -17,10 +20,17 @@ class _UsuariosScreenState extends State<UsuariosScreen> {
   void initState() {
     super.initState();
     AuthService.cargarFotoPerfil();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<CalendarioProvider>().cargarBloqueos();
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    final calendario = context.watch<CalendarioProvider>();
+    final colores = Theme.of(context).colorScheme;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Usuarios'),
@@ -46,20 +56,47 @@ class _UsuariosScreenState extends State<UsuariosScreen> {
               constraints: const BoxConstraints(maxWidth: 700),
               child: Column(
                 children: [
-                  TableCalendar(
-                    focusedDay: DateTime.now(),
-                    firstDay: DateTime(2025),
-                    lastDay: DateTime(2030),
-                    locale: 'es_ES',
-                    calendarFormat: CalendarFormat.month,
-                    headerStyle: const HeaderStyle(
-                      formatButtonVisible: false,
-                      titleCentered: true,
-                    ),
-                    calendarStyle: CalendarStyle(
-                      todayDecoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.primary,
-                        shape: BoxShape.circle,
+                  EstadoCarga(
+                    cargando: calendario.cargando,
+                    error: calendario.error,
+                    onReintentar: calendario.cargarBloqueos,
+                    child: TableCalendar(
+                      focusedDay: DateTime.now(),
+                      firstDay: DateTime(2025),
+                      lastDay: DateTime(2030),
+                      locale: 'es_ES',
+                      calendarFormat: CalendarFormat.month,
+                      enabledDayPredicate: (dia) =>
+                          !calendario.estaBloqueado(dia),
+                      headerStyle: const HeaderStyle(
+                        formatButtonVisible: false,
+                        titleCentered: true,
+                      ),
+                      calendarStyle: CalendarStyle(
+                        todayDecoration: BoxDecoration(
+                          color: colores.primary,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      calendarBuilders: CalendarBuilders(
+                        disabledBuilder: (context, dia, focusedDay) {
+                          if (!calendario.estaBloqueado(dia)) {
+                            return null;
+                          }
+
+                          return Container(
+                            margin: const EdgeInsets.all(6),
+                            decoration: BoxDecoration(
+                              color: colores.errorContainer,
+                              shape: BoxShape.circle,
+                            ),
+                            alignment: Alignment.center,
+                            child: Text(
+                              '${dia.day}',
+                              style: TextStyle(color: colores.onErrorContainer),
+                            ),
+                          );
+                        },
                       ),
                     ),
                   ),
