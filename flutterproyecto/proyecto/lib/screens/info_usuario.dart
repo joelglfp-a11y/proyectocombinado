@@ -1,13 +1,19 @@
 import 'dart:typed_data';
 
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:proyecto/providers/theme_provider.dart';
-import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:proyecto/services/auth_service.dart';
 import 'package:proyecto/widgets/app_navigation_bar.dart';
+<<<<<<< HEAD
+=======
+import 'package:proyecto/widgets/dato_perfil.dart';
+import 'package:proyecto/widgets/editar_perfil_usuario.dart';
+>>>>>>> a2f797d60690e2375be4f2ac69c75ef00419906b
 
 class InfoUsuario extends StatefulWidget {
+  const InfoUsuario({super.key});
+
   @override
   State<InfoUsuario> createState() => _InfoUsuarioState();
 }
@@ -24,198 +30,42 @@ class _InfoUsuarioState extends State<InfoUsuario> {
 
   Future<void> cargarFoto() async {
     final profesor = AuthService.profesor;
-
     if (profesor == null) return;
 
     try {
       final imagen = await AuthService.obtenerFoto(profesor.id);
-
       if (!mounted) return;
-
       setState(() {
         foto = imagen;
         cargandoFoto = false;
       });
     } catch (_) {
       if (!mounted) return;
-
-      setState(() {
-        cargandoFoto = false;
-      });
+      setState(() => cargandoFoto = false);
     }
   }
 
   Future<void> editarPerfil() async {
     final profesor = AuthService.profesor;
-
     if (profesor == null) return;
 
-    Uint8List? imagenSeleccionada;
-    String? tipoImagen;
-    bool guardando = false;
-
-    await showDialog(
+    final resultado = await showDialog<FotoResultado>(
       context: context,
-      builder: (dialogContext) {
-        return StatefulBuilder(
-          builder: (context, actualizarDialogo) {
-            return AlertDialog(
-              title: const Text('Editar perfil'),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  CircleAvatar(
-                    radius: 65,
-                    backgroundImage: imagenSeleccionada != null
-                        ? MemoryImage(imagenSeleccionada!)
-                        : foto != null
-                        ? MemoryImage(foto!)
-                        : null,
-                    child: imagenSeleccionada == null && foto == null
-                        ? const Icon(Icons.person, size: 65)
-                        : null,
-                  ),
+      builder: (_) =>
+          EditarPerfilDialog(profesorId: profesor.id, fotoActual: foto),
+    );
 
-                  const SizedBox(height: 20),
+    if (resultado == null || !mounted) return;
 
-                  ElevatedButton.icon(
-                    onPressed: guardando
-                        ? null
-                        : () async {
-                            final picker = ImagePicker();
-
-                            final imagen = await picker.pickImage(
-                              source: ImageSource.gallery,
-                              imageQuality: 85,
-                            );
-
-                            if (imagen == null) return;
-
-                            final extension = imagen.name
-                                .split('.')
-                                .last
-                                .toLowerCase();
-
-                            if (extension != 'jpg' &&
-                                extension != 'jpeg' &&
-                                extension != 'png') {
-                              ScaffoldMessenger.of(this.context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    'Selecciona una imagen JPG o PNG',
-                                  ),
-                                ),
-                              );
-                              return;
-                            }
-
-                            final bytes = await imagen.readAsBytes();
-
-                            actualizarDialogo(() {
-                              imagenSeleccionada = bytes;
-                              tipoImagen = extension == 'png'
-                                  ? 'image/png'
-                                  : 'image/jpeg';
-                            });
-                          },
-                    icon: const Icon(Icons.image),
-                    label: const Text('Seleccionar fotografía'),
-                  ),
-                ],
-              ),
-              actions: [
-                TextButton(
-                  onPressed: guardando
-                      ? null
-                      : () => Navigator.pop(dialogContext),
-                  child: const Text('Cancelar'),
-                ),
-
-                if (foto != null)
-                  TextButton(
-                    onPressed: guardando
-                        ? null
-                        : () async {
-                            actualizarDialogo(() {
-                              guardando = true;
-                            });
-
-                            try {
-                              await AuthService.eliminarFoto(profesor.id);
-
-                              if (!mounted) return;
-
-                              setState(() {
-                                foto = null;
-                              });
-
-                              Navigator.pop(dialogContext);
-
-                              ScaffoldMessenger.of(this.context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Fotografía eliminada'),
-                                ),
-                              );
-                            } catch (_) {
-                              actualizarDialogo(() {
-                                guardando = false;
-                              });
-                            }
-                          },
-                    child: const Text('Eliminar foto'),
-                  ),
-
-                ElevatedButton(
-                  onPressed: imagenSeleccionada == null || guardando
-                      ? null
-                      : () async {
-                          actualizarDialogo(() {
-                            guardando = true;
-                          });
-
-                          try {
-                            await AuthService.subirFoto(
-                              profesor.id,
-                              imagenSeleccionada!,
-                              tipoImagen!,
-                            );
-
-                            if (!mounted) return;
-
-                            setState(() {
-                              foto = imagenSeleccionada;
-                            });
-
-                            Navigator.pop(dialogContext);
-
-                            ScaffoldMessenger.of(this.context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Fotografía guardada'),
-                              ),
-                            );
-                          } catch (e) {
-                            actualizarDialogo(() {
-                              guardando = false;
-                            });
-
-                            ScaffoldMessenger.of(this.context).showSnackBar(
-                              SnackBar(content: Text('Error al guardar: $e')),
-                            );
-                          }
-                        },
-                  child: guardando
-                      ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Text('Guardar'),
-                ),
-              ],
-            );
-          },
-        );
-      },
+    setState(() => foto = resultado.bytes);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          resultado.bytes == null
+              ? 'Fotografía eliminada'
+              : 'Fotografía guardada',
+        ),
+      ),
     );
   }
 
@@ -242,74 +92,31 @@ class _InfoUsuarioState extends State<InfoUsuario> {
                 ),
               ),
             ),
-
             const SizedBox(height: 15),
-
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  profesor?.nombreCompleto.isNotEmpty == true
-                      ? profesor!.nombreCompleto
-                      : profesor?.usuario ?? 'Nombre de usuario',
-                  style: const TextStyle(fontSize: 18),
-                ),
-              ],
+            Text(
+              profesor?.nombreCompleto.isNotEmpty == true
+                  ? profesor!.nombreCompleto
+                  : profesor?.usuario ?? 'Nombre de usuario',
+              style: const TextStyle(fontSize: 18),
             ),
-
             const SizedBox(height: 10),
-
             ElevatedButton.icon(
               onPressed: editarPerfil,
               icon: const Icon(Icons.edit),
               label: const Text('Editar perfil'),
             ),
-
             const SizedBox(height: 30),
-
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  const Icon(Icons.email, color: Colors.blue, size: 15),
-                  const Text(
-                    'Usuario: ',
-                    style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(width: 5),
-                  Expanded(
-                    child: Text(
-                      profesor?.usuario ?? '',
-                      style: const TextStyle(fontSize: 18),
-                    ),
-                  ),
-                ],
-              ),
+            DatoPerfil(
+              icono: Icons.person,
+              etiqueta: 'Usuario',
+              valor: profesor?.usuario ?? '',
             ),
-
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  const Icon(Icons.phone, color: Colors.blue, size: 15),
-                  const Text(
-                    'Telefono: ',
-                    style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(width: 5),
-                  Expanded(
-                    child: Text(
-                      profesor?.telefono ?? 'No disponible',
-                      style: const TextStyle(fontSize: 18),
-                    ),
-                  ),
-                ],
-              ),
+            DatoPerfil(
+              icono: Icons.phone,
+              etiqueta: 'Teléfono',
+              valor: profesor?.telefono ?? 'No disponible',
             ),
             const Divider(),
-
             SwitchListTile(
               title: const Text('Modo oscuro'),
               secondary: const Icon(Icons.dark_mode),
@@ -323,7 +130,11 @@ class _InfoUsuarioState extends State<InfoUsuario> {
           ],
         ),
       ),
+<<<<<<< HEAD
       bottomNavigationBar: const AppNavigationBar(indiceActual: 1), // home
+=======
+      bottomNavigationBar: const AppNavigationBar(indiceActual: 2),
+>>>>>>> a2f797d60690e2375be4f2ac69c75ef00419906b
     );
   }
 }

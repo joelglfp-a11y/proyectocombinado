@@ -13,7 +13,9 @@ class ApiConfig {
   // El móvil y el PC tienen que estar en la misma wifi.
   // Emulador Android: 'http://10.0.2.2:8080'
   // App de Windows:   'http://localhost:8080'
-  static const String baseUrl = 'http://10.0.2.2:8080';
+  //static const String baseUrl = 'http://10.0.2.2:8080';
+  //emulado movil cable http://ipv4:8080
+  static const String baseUrl = 'http://192.168.1.144:8080';
 }
 
 class AuthException implements Exception {

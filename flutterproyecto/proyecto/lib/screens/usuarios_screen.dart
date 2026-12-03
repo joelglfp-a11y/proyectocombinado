@@ -116,7 +116,11 @@ class UsuariosScreen extends StatelessWidget {
           ),
         ],
       ),
+<<<<<<< HEAD
       bottomNavigationBar: const AppNavigationBar(indiceActual: 0), // home
+=======
+      bottomNavigationBar: const AppNavigationBar(indiceActual: 0),
+>>>>>>> a2f797d60690e2375be4f2ac69c75ef00419906b
     );
   }
 }
