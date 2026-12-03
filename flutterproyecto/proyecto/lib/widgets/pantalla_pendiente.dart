@@ -12,11 +12,7 @@ class PantallaPendiente extends StatelessWidget {
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.construction, size: 48),
-            const SizedBox(height: 8),
-            Text('$titulo: próximamente'),
-          ],
+          children: [const SizedBox(height: 8), Text('$titulo: próximamente')],
         ),
       ),
     );

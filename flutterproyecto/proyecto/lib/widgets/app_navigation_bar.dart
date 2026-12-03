@@ -19,7 +19,7 @@ class AppNavigationBar extends StatelessWidget {
       'users',
       Icons.calendar_month_outlined,
       Icons.calendar_month,
-      'Usuarios',
+      'Gestor',
     ),
     _Destino(
       'solicitudDia',

@@ -99,6 +99,7 @@ class _SolicitudDiaScreenState extends State<SolicitudDiaScreen> {
                         firstDay: DateTime(2025),
                         lastDay: DateTime(2030),
                         locale: 'es_ES',
+                        startingDayOfWeek: StartingDayOfWeek.monday,
                         onDaySelected: seleccion.seleccionarDia,
                         selectedDayPredicate: (dia) =>
                             isSameDay(seleccion.selectedDay, dia),

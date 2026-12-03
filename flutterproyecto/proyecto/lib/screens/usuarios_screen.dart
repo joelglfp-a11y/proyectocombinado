@@ -33,7 +33,7 @@ class _UsuariosScreenState extends State<UsuariosScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Usuarios'),
+        title: const Text('Gestor de dias'),
         actions: [
           Padding(
             padding: const EdgeInsets.all(6.5),
@@ -65,6 +65,7 @@ class _UsuariosScreenState extends State<UsuariosScreen> {
                       firstDay: DateTime(2025),
                       lastDay: DateTime(2030),
                       locale: 'es_ES',
+                      startingDayOfWeek: StartingDayOfWeek.monday,
                       calendarFormat: CalendarFormat.month,
                       enabledDayPredicate: (dia) =>
                           !calendario.estaBloqueado(dia),
