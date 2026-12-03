@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:proyecto/models/login_response.dart';
@@ -15,7 +16,7 @@ class ApiConfig {
   // App de Windows:   'http://localhost:8080'
   //static const String baseUrl = 'http://10.0.2.2:8080';
   //emulado movil cable http://ipv4:8080
-  static const String baseUrl = 'http://192.168.1.144:8080';
+  static const String baseUrl = 'http://10.0.2.2:8080';
 }
 
 class AuthException implements Exception {
@@ -36,6 +37,21 @@ class AuthService {
 
   static String? get token => _token;
   static Profesor? get profesor => _profesor;
+
+  /// Foto del profesor logueado. Las pantallas escuchan este valor
+  /// y se redibujan solas cuando cambia.
+  static final ValueNotifier<Uint8List?> fotoPerfil = ValueNotifier(null);
+
+  /// Pide la foto al servidor y la deja en fotoPerfil.
+  static Future<void> cargarFotoPerfil() async {
+    final p = _profesor;
+    if (p == null) return;
+    try {
+      fotoPerfil.value = await obtenerFoto(p.id);
+    } catch (_) {
+      // Si falla, se queda la imagen por defecto.
+    }
+  }
 
   /// Cabeceras para las peticiones que necesitan estar logueado.
   static Map<String, String> get headers => {
@@ -110,6 +126,7 @@ class AuthService {
   static Future<void> cerrarSesion() async {
     _token = null;
     _profesor = null;
+    fotoPerfil.value = null;
     try {
       await _storage.delete(key: _kToken);
       await _storage.delete(key: _kProfesor);
@@ -158,12 +175,26 @@ class AuthService {
           .timeout(const Duration(seconds: 15));
 
       if (res.statusCode == 401) {
-        print('ERROR 401: Token rechazado');
-        print('Token disponible: ${_token != null}');
-        print('Token vacío: ${_token?.isEmpty}');
-        print('Respuesta servidor: ${res.body}');
-
         throw AuthException('Spring Boot ha rechazado el token JWT');
+      }
+
+      if (res.statusCode == 400) {
+        String motivo = 'Imagen no válida';
+        try {
+          final data = jsonDecode(res.body) as Map<String, dynamic>;
+          motivo = data['error']?.toString() ?? motivo;
+        } catch (_) {}
+        throw AuthException(motivo);
+      }
+
+      if (res.statusCode == 404) {
+        throw AuthException('El profesor no existe');
+      }
+
+      if (res.statusCode != 200) {
+        throw AuthException(
+          'Error al guardar la fotografía (${res.statusCode})',
+        );
       }
     } on TimeoutException {
       throw AuthException('El servidor no responde');

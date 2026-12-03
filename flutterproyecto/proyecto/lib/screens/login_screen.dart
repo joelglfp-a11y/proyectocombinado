@@ -53,7 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
     return Container(
       alignment: Alignment.center,
       child: Scaffold(
-        appBar: AppBar(title: Text('Inputs de texto')),
+        appBar: AppBar(title: Text('Login')),
         body: ListView(
           padding: EdgeInsets.symmetric(horizontal: 10, vertical: 2),
           children: [

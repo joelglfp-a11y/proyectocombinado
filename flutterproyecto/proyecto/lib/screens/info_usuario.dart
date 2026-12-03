@@ -36,6 +36,7 @@ class _InfoUsuarioState extends State<InfoUsuario> {
         foto = imagen;
         cargandoFoto = false;
       });
+      AuthService.fotoPerfil.value = imagen;
     } catch (_) {
       if (!mounted) return;
       setState(() => cargandoFoto = false);
@@ -55,6 +56,7 @@ class _InfoUsuarioState extends State<InfoUsuario> {
     if (resultado == null || !mounted) return;
 
     setState(() => foto = resultado.bytes);
+    AuthService.fotoPerfil.value = resultado.bytes;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
@@ -127,7 +129,7 @@ class _InfoUsuarioState extends State<InfoUsuario> {
           ],
         ),
       ),
-      bottomNavigationBar: const AppNavigationBar(indiceActual: 1), // home
+      bottomNavigationBar: const AppNavigationBar(indiceActual: 2),
     );
   }
 }

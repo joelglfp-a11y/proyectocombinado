@@ -1,23 +1,45 @@
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
+import 'package:proyecto/services/auth_service.dart';
 import 'package:proyecto/widgets/app_navigation_bar.dart';
 
-class UsuariosScreen extends StatelessWidget {
+class UsuariosScreen extends StatefulWidget {
+  const UsuariosScreen({super.key});
+
+  @override
+  State<UsuariosScreen> createState() => _UsuariosScreenState();
+}
+
+class _UsuariosScreenState extends State<UsuariosScreen> {
+  @override
+  void initState() {
+    super.initState();
+    AuthService.cargarFotoPerfil();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Usuarios'),
+        title: const Text('Usuarios'),
         actions: [
           Container(
-            padding: EdgeInsets.all(6.5),
+            padding: const EdgeInsets.all(6.5),
             child: InkWell(
               onTap: () {
                 Navigator.pushNamed(context, 'infoUsuario');
               },
-              child: CircleAvatar(
-                backgroundImage: AssetImage('assets/usuario.jpg'),
-                radius: 25,
+              child: ValueListenableBuilder(
+                valueListenable: AuthService.fotoPerfil,
+                builder: (context, foto, _) {
+                  return CircleAvatar(
+                    backgroundImage: foto != null
+                        ? MemoryImage(foto)
+                        : const AssetImage('assets/usuario.jpg')
+                              as ImageProvider,
+                    radius: 25,
+                  );
+                },
               ),
             ),
           ),
@@ -32,11 +54,11 @@ class UsuariosScreen extends StatelessWidget {
             lastDay: DateTime(2030),
             locale: 'es_ES',
             calendarFormat: CalendarFormat.month,
-            headerStyle: HeaderStyle(
+            headerStyle: const HeaderStyle(
               formatButtonVisible: false,
               titleCentered: true,
             ),
-            calendarStyle: CalendarStyle(
+            calendarStyle: const CalendarStyle(
               todayDecoration: BoxDecoration(
                 color: Colors.blue,
                 shape: BoxShape.circle,
@@ -44,23 +66,23 @@ class UsuariosScreen extends StatelessWidget {
             ),
           ),
 
-          SizedBox(height: 30),
+          const SizedBox(height: 30),
 
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 25, vertical: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
             child: GridView.count(
               crossAxisCount: 2,
               crossAxisSpacing: 12,
               mainAxisSpacing: 12,
               shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
+              physics: const NeverScrollableScrollPhysics(),
               childAspectRatio: 1.8,
               children: [
                 ElevatedButton(
                   onPressed: () {
                     Navigator.pushNamed(context, 'horarioProfesor');
                   },
-                  child: Column(
+                  child: const Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(Icons.person, size: 30),
@@ -74,7 +96,7 @@ class UsuariosScreen extends StatelessWidget {
                   onPressed: () {
                     Navigator.pushNamed(context, 'horarioCurso');
                   },
-                  child: Column(
+                  child: const Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(Icons.school, size: 30),
@@ -88,7 +110,7 @@ class UsuariosScreen extends StatelessWidget {
                   onPressed: () {
                     Navigator.pushNamed(context, 'diasMoscosos');
                   },
-                  child: Column(
+                  child: const Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(Icons.event_available, size: 30),
@@ -102,7 +124,7 @@ class UsuariosScreen extends StatelessWidget {
                   onPressed: () {
                     Navigator.pushNamed(context, 'solicitudDia');
                   },
-                  child: Column(
+                  child: const Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(Icons.add_circle, size: 30),
@@ -116,11 +138,8 @@ class UsuariosScreen extends StatelessWidget {
           ),
         ],
       ),
-<<<<<<< HEAD
-      bottomNavigationBar: const AppNavigationBar(indiceActual: 0), // home
-=======
+
       bottomNavigationBar: const AppNavigationBar(indiceActual: 0),
->>>>>>> a2f797d60690e2375be4f2ac69c75ef00419906b
     );
   }
 }
