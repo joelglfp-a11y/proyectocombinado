@@ -61,7 +61,7 @@ namespace ProyectoWPF {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/ProyectoWPF;component/historialpage.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/ProyectoWPF;V1.0.0.0;component/historialpage.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\HistorialPage.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

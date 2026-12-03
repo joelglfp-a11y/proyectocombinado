@@ -1,5 +1,5 @@
 ﻿ProyectoWPF
-
+1.0.0.0
 
 winexe
 C#
@@ -12,9 +12,9 @@ TRACE;DEBUG;NET;NET10_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_O
 C:\Users\dylan\Documents\GitHub\proyectocombinado\ProyectoWPF\ProyectoWPF\App.xaml
 8154475918
 
-16-1297710
+181064148150
 206532413414
 BloqueoPage.xaml;DiasDisponiblesPage.xaml;Estilos.xaml;HistorialPage.xaml;InicioPage.xaml;LoginPage.xaml;MainWindow.xaml;SolicitudPage.xaml;
 
-False
+True
 

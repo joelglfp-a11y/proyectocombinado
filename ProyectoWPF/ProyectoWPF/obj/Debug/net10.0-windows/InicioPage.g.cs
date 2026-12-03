@@ -101,7 +101,7 @@ namespace ProyectoWPF {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/ProyectoWPF;component/iniciopage.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/ProyectoWPF;V1.0.0.0;component/iniciopage.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\InicioPage.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);
