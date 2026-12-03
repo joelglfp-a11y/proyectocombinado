@@ -14,7 +14,11 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProyectoWPF")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
+<<<<<<< HEAD
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+db81fc448613633a09264d2b95f034e788ae1814")]
+=======
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2a6f70d7e00986cb9da0d7da6a1db9f021ccae63")]
+>>>>>>> DevelopWPF
 [assembly: System.Reflection.AssemblyProductAttribute("ProyectoWPF")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProyectoWPF")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

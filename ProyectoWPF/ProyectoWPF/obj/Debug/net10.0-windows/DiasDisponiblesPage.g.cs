@@ -81,6 +81,33 @@ namespace ProyectoWPF {
             }
             this._contentLoaded = true;
         }
+<<<<<<< HEAD
+=======
+        
+        [System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [System.CodeDom.Compiler.GeneratedCodeAttribute("PresentationBuildTasks", "10.0.13.0")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Design", "CA1033:InterfaceMethodsShouldBeCallableByChildTypes")]
+        [System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1800:DoNotCastUnnecessarily")]
+        [System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity")]
+        void System.Windows.Markup.IStyleConnector.Connect(int connectionId, object target) {
+            System.Windows.EventSetter eventSetter;
+            switch (connectionId)
+            {
+            case 3:
+            eventSetter = new System.Windows.EventSetter();
+            eventSetter.Event = System.Windows.UIElement.PreviewMouseLeftButtonDownEvent;
+            
+            #line 29 "..\..\..\DiasDisponiblesPage.xaml"
+            eventSetter.Handler = new System.Windows.Input.MouseButtonEventHandler(this.Dia_Click);
+            
+            #line default
+            #line hidden
+            ((System.Windows.Style)(target)).Setters.Add(eventSetter);
+            break;
+            }
+        }
+>>>>>>> DevelopWPF
     }
 }
 
