@@ -682,27 +682,40 @@
 <h1 id="03-analisis-de-requisitos">03 Análisis de requisitos</h1>
 <h2 id="analisis-de-requisitos-del-proyecto">Análisis de requisitos del proyecto</h2>
 <h1 id="31-requisitos-funcionales">3.1. Requisitos funcionales</h1>
-<p>La aplicación debe contar con dos versiones, la de escritorio y la de movil, ambas con funcionalidades distintas:
-- Escritorio: Orientada a la administración, debe contener todo lo necesario para poder gestionar los datos de los dias, solicitudes, profesores y grupos.
-- Movil: Orientada a los profesores, deben de poder realizar solicitudes de dias moscosos, ademas de visualizar los dias disponibles para solicitar.</p>
-<p>Habrán dos tipos de usuarios:
-- Profesores: Son el rango por defecto y se les permite realizar peticiones de dias, visualizarlos, hacer un listado de sus solicitudes y gestionar su perfil.
-- Administrador: Rango superior, tienen permitido acceder a la aplicación de escritorio, en la cual podrán gestionar las peticiones, bloquear los dias, gestionar su perfil y a futuro tal vez gestionar los otros profesores.</p>
+<p>La aplicación debe contar con dos versiones, la de escritorio y la de movil, ambas con funcionalidades distintas:</p>
+<ul>
+<li>
+<p>Escritorio: Orientada a la administración, debe contener todo lo necesario para poder gestionar los datos de los dias, solicitudes, profesores y grupos.</p>
+</li>
+<li>
+<p>Movil: Orientada a los profesores, deben de poder realizar solicitudes de dias moscosos, ademas de visualizar los dias disponibles para solicitar.</p>
+</li>
+</ul>
+<p>Habrán dos tipos de usuarios:</p>
+<ul>
+<li>
+<p>Profesores: Son el rango por defecto y se les permite realizar peticiones de dias, visualizarlos, hacer un listado de sus solicitudes y gestionar su perfil.</p>
+</li>
+<li>
+<p>Administrador: Rango superior, tienen permitido acceder a la aplicación de escritorio, en la cual podrán gestionar las peticiones, bloquear los dias, gestionar su perfil y a futuro tal vez gestionar los otros profesores.</p>
+</li>
+</ul>
 <p>Gestionará procesos de login, bloqueo de dias, solicitar dias, listar el historial de solicitudes y modificar perfil.</p>
 <h1 id="32-requisitos-no-funcionales">3.2. Requisitos no funcionales</h1>
-<p>Seguridad.
-Rendimiento.
-Usabilidad.
-Compatibilidad.
-Disponibilidad.</p>
 <p>La API solo permite el acceso a datos mediante consultas. Para seguridad extra hemos añadido un token temporal a la hora de iniciar sesión además de cifrar las contraseñas con hash.</p>
 <p>Todas las partes del proyecto están optimizadas hasta donde nuestro concimiento nos permite, ordenado por clases y archivos, estilos, pantallas, etc.</p>
 <p>Ambas aplicaciones buscan ser lo más intuitivas y sencillas posibles, usando textos claros, flechas, botones y una distribución generalmente limpia.</p>
 <p>La aplicación de escritorio será disponible con windows, mientras que la de movil es disponible con android, pero en un futuro también lo será con IOs.</p>
 <h1 id="33-usuarios-y-roles">3.3. Usuarios y roles</h1>
-<p>Habrán dos tipos de usuarios:
-- Profesores: Son el rango por defecto y se les permite realizar peticiones de dias, visualizarlos, hacer un listado de sus solicitudes y gestionar su perfil. No podrán iniciar sesión en la aplicación de escritorio, solo en la de móvil.
-- Administrador: Rango superior, tienen permitido acceder a la aplicación de escritorio, en la cual podrán gestionar las peticiones, bloquear los dias, gestionar su perfil y a futuro tal vez gestionar los otros profesores.</p>
+<p>Habrán dos tipos de usuarios:</p>
+<ul>
+<li>
+<p>Profesores: Son el rango por defecto y se les permite realizar peticiones de dias, visualizarlos, hacer un listado de sus solicitudes y gestionar su perfil. No podrán iniciar sesión en la aplicación de escritorio, solo en la de móvil.</p>
+</li>
+<li>
+<p>Administrador: Rango superior, tienen permitido acceder a la aplicación de escritorio, en la cual podrán gestionar las peticiones, bloquear los dias, gestionar su perfil y a futuro tal vez gestionar los otros profesores.</p>
+</li>
+</ul>
 
 
 
