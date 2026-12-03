@@ -103,7 +103,7 @@ La foto lleva @Lob y @JsonIgnore, así que no viaja en el JSON del profesor y so
 El profesor elige un día y envía la solicitud.
 
 ## Cómo se ha implementado.
-Hay pantallas en ambas apps (SolicitudPage en WPF y solicitud_dia.dart en Flutter). Estado actual: en Flutter el envío aún está simulado (`DiaAsuntosPropiosProvider.enviar`), y la API no tiene todavía entidad ni endpoints de solicitudes.
+Hay pantallas en ambas apps (SolicitudPage en WPF y solicitud_dia.dart en Flutter). Estado actual: en Flutter el envío aún está simulado (DiaAsuntosPropiosProvider.enviar), y la API no tiene todavía entidad ni endpoints de solicitudes.
 
 ## Qué archivos intervienen.
 SolicitudPage.xaml(.cs), HistorialPage.xaml(.cs), dia_asuntos_propios_provider.dart y solicitud_dia.dart`.
