@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 import 'package:proyecto/routes/routes.dart';
 import 'package:proyecto/pages/alert_page.dart';
 import 'package:proyecto/providers/bloqueo_calendario.dart';
+import 'package:proyecto/providers/calendario_provider.dart';
+import 'package:proyecto/providers/dia_asuntos_propios_provider.dart';
 import 'package:proyecto/providers/theme_provider.dart';
 import 'package:proyecto/theme/app_theme.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -12,6 +14,8 @@ void main() {
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => SolicitudDiaProvider()),
+        ChangeNotifierProvider(create: (_) => CalendarioProvider()),
+        ChangeNotifierProvider(create: (_) => DiaAsuntosPropiosProvider()),
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
       ],
       child: const MyApp(),

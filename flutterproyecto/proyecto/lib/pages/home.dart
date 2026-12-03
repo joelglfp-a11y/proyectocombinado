@@ -5,7 +5,10 @@ import 'package:proyecto/pages/alert_page.dart';
 class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(title: Text('Componentes')), body: _lista());
+    return Scaffold(
+      appBar: AppBar(title: Text('Componentes')),
+      body: _lista(),
+    );
   }
 
   Widget _lista() {
@@ -16,9 +19,7 @@ class HomePage extends StatelessWidget {
       initialData: [],
       builder: (BuildContext context, AsyncSnapshot<List<dynamic>> snapshot) {
         //Crearemos el ListView
-        return ListView(
-          children: _listaItems(snapshot.data ?? [], context),
-        );
+        return ListView(children: _listaItems(snapshot.data ?? [], context));
       },
     );
   }
