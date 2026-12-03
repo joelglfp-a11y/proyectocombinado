@@ -3,6 +3,18 @@
   "WorkspaceRootPath": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|e:\\cosasgithub\\proyectocombinado\\proyectowpf\\proyectowpf\\iniciopage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|solutionrelative:proyectowpf\\iniciopage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|e:\\cosasgithub\\proyectocombinado\\proyectowpf\\proyectowpf\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|solutionrelative:proyectowpf\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|e:\\cosasgithub\\proyectocombinado\\proyectowpf\\proyectowpf\\loginpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|solutionrelative:proyectowpf\\loginpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|e:\\cosasgithub\\proyectocombinado\\proyectowpf\\proyectowpf\\estilos.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|solutionrelative:proyectowpf\\estilos.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
@@ -15,16 +27,8 @@
       "RelativeMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|solutionrelative:proyectowpf\\bloqueopage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|e:\\cosasgithub\\proyectocombinado\\proyectowpf\\proyectowpf\\iniciopage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|solutionrelative:proyectowpf\\iniciopage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|e:\\cosasgithub\\proyectocombinado\\proyectowpf\\proyectowpf\\iniciopage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|solutionrelative:proyectowpf\\iniciopage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|e:\\cosasgithub\\proyectocombinado\\proyectowpf\\proyectowpf\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|solutionrelative:proyectowpf\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|e:\\cosasgithub\\proyectocombinado\\proyectowpf\\proyectowpf\\solicitudpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
@@ -45,10 +49,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|e:\\cosasgithub\\proyectocombinado\\proyectowpf\\proyectowpf\\loginpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|solutionrelative:proyectowpf\\loginpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|e:\\cosasgithub\\proyectocombinado\\proyectowpf\\proyectowpf\\loginpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|solutionrelative:proyectowpf\\loginpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E9BEDD59-CA56-CCFE-A82D-4435F1DEFACE}|ProyectoWPF\\ProyectoWPF.csproj|e:\\cosasgithub\\proyectocombinado\\proyectowpf\\proyectowpf\\services\\apiservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -102,38 +102,74 @@
       "DocumentGroups": [
         {
           "DockedHeight": 247,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Estilos.xaml",
-              "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\Estilos.xaml",
-              "RelativeDocumentMoniker": "ProyectoWPF\\Estilos.xaml",
-              "ToolTip": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\Estilos.xaml",
-              "RelativeToolTip": "ProyectoWPF\\Estilos.xaml",
+              "DocumentIndex": 18,
+              "Title": "App.xaml",
+              "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\App.xaml",
+              "RelativeDocumentMoniker": "ProyectoWPF\\App.xaml",
+              "ToolTip": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\App.xaml",
+              "RelativeToolTip": "ProyectoWPF\\App.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-12-02T23:11:59.702Z",
+              "WhenOpened": "2026-11-26T10:57:35.509Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "ProyectoWPF\\MainWindow.xaml",
+              "ToolTip": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\MainWindow.xaml",
+              "RelativeToolTip": "ProyectoWPF\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-29T23:22:26.699Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "InicioPage.xaml.cs",
-              "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\InicioPage.xaml.cs",
-              "RelativeDocumentMoniker": "ProyectoWPF\\InicioPage.xaml.cs",
-              "ToolTip": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\InicioPage.xaml.cs",
-              "RelativeToolTip": "ProyectoWPF\\InicioPage.xaml.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAnwB0AAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-21T17:21:26.885Z",
+              "Title": "HistorialPage.xaml",
+              "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\HistorialPage.xaml",
+              "RelativeDocumentMoniker": "ProyectoWPF\\HistorialPage.xaml",
+              "ToolTip": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\HistorialPage.xaml",
+              "RelativeToolTip": "ProyectoWPF\\HistorialPage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-02T20:29:28.719Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SolicitudPage.xaml",
+              "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\SolicitudPage.xaml",
+              "RelativeDocumentMoniker": "ProyectoWPF\\SolicitudPage.xaml",
+              "ToolTip": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\SolicitudPage.xaml",
+              "RelativeToolTip": "ProyectoWPF\\SolicitudPage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-21T17:20:47.327Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "LoginPage.xaml",
+              "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\LoginPage.xaml",
+              "RelativeDocumentMoniker": "ProyectoWPF\\LoginPage.xaml",
+              "ToolTip": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\LoginPage.xaml",
+              "RelativeToolTip": "ProyectoWPF\\LoginPage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-21T17:26:43.043Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 0,
               "Title": "InicioPage.xaml",
               "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\InicioPage.xaml",
               "RelativeDocumentMoniker": "ProyectoWPF\\InicioPage.xaml",
@@ -159,59 +195,33 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "App.xaml",
-              "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\App.xaml",
-              "RelativeDocumentMoniker": "ProyectoWPF\\App.xaml",
-              "ToolTip": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\App.xaml",
-              "RelativeToolTip": "ProyectoWPF\\App.xaml",
+              "DocumentIndex": 3,
+              "Title": "Estilos.xaml",
+              "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\Estilos.xaml",
+              "RelativeDocumentMoniker": "ProyectoWPF\\Estilos.xaml",
+              "ToolTip": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\Estilos.xaml",
+              "RelativeToolTip": "ProyectoWPF\\Estilos.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-26T10:57:35.509Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "MainWindow.xaml",
-              "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\MainWindow.xaml",
-              "RelativeDocumentMoniker": "ProyectoWPF\\MainWindow.xaml",
-              "ToolTip": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\MainWindow.xaml",
-              "RelativeToolTip": "ProyectoWPF\\MainWindow.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-29T23:22:26.699Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "HistorialPage.xaml",
-              "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\HistorialPage.xaml",
-              "RelativeDocumentMoniker": "ProyectoWPF\\HistorialPage.xaml",
-              "ToolTip": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\HistorialPage.xaml",
-              "RelativeToolTip": "ProyectoWPF\\HistorialPage.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-12-02T20:29:28.719Z",
+              "WhenOpened": "2026-12-02T23:11:59.702Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "SolicitudPage.xaml",
-              "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\SolicitudPage.xaml",
-              "RelativeDocumentMoniker": "ProyectoWPF\\SolicitudPage.xaml",
-              "ToolTip": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\SolicitudPage.xaml",
-              "RelativeToolTip": "ProyectoWPF\\SolicitudPage.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-21T17:20:47.327Z",
-              "EditorCaption": "",
+              "Title": "InicioPage.xaml.cs",
+              "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\InicioPage.xaml.cs",
+              "RelativeDocumentMoniker": "ProyectoWPF\\InicioPage.xaml.cs",
+              "ToolTip": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\InicioPage.xaml.cs",
+              "RelativeToolTip": "ProyectoWPF\\InicioPage.xaml.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAnwB0AAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T17:21:26.885Z",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 5,
               "Title": "BloqueoPage.xaml",
               "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\BloqueoPage.xaml",
               "RelativeDocumentMoniker": "ProyectoWPF\\BloqueoPage.xaml",
@@ -219,12 +229,11 @@
               "RelativeToolTip": "ProyectoWPF\\BloqueoPage.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2026-11-29T23:27:04.425Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "DiasDisponiblesPage.xaml.cs",
               "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\DiasDisponiblesPage.xaml.cs",
               "RelativeDocumentMoniker": "ProyectoWPF\\DiasDisponiblesPage.xaml.cs",
@@ -233,12 +242,11 @@
               "ViewState": "AgIAADAAAAAAAAAAAAAmwDgAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-21T17:25:56.642Z",
-              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "DiasDisponiblesPage.xaml",
               "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\DiasDisponiblesPage.xaml",
               "RelativeDocumentMoniker": "ProyectoWPF\\DiasDisponiblesPage.xaml",
@@ -246,12 +254,11 @@
               "RelativeToolTip": "ProyectoWPF\\DiasDisponiblesPage.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2026-11-21T17:22:37.481Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "BloqueoPage.xaml.cs",
               "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\BloqueoPage.xaml.cs",
               "RelativeDocumentMoniker": "ProyectoWPF\\BloqueoPage.xaml.cs",
@@ -260,7 +267,6 @@
               "ViewState": "AgIAAI4AAAAAAAAAAAAYwMgAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-30T07:14:47.225Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -278,7 +284,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "LoginPage.xaml.cs",
               "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\LoginPage.xaml.cs",
               "RelativeDocumentMoniker": "ProyectoWPF\\LoginPage.xaml.cs",
@@ -287,20 +293,7 @@
               "ViewState": "AgIAACEAAAAAAAAAAAAowDAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-29T18:33:32.929Z",
-              "EditorCaption": "",
               "OwnerCaption": "%3"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "LoginPage.xaml",
-              "DocumentMoniker": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\LoginPage.xaml",
-              "RelativeDocumentMoniker": "ProyectoWPF\\LoginPage.xaml",
-              "ToolTip": "E:\\CosasGitHub\\proyectocombinado\\ProyectoWPF\\ProyectoWPF\\LoginPage.xaml",
-              "RelativeToolTip": "ProyectoWPF\\LoginPage.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-21T17:26:43.043Z",
-              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",

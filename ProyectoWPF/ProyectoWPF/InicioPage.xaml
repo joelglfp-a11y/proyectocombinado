@@ -10,7 +10,7 @@
       Title="InicioPage">
 
     <Grid>
-        <Label x:Name="lblSesion" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="40,98,0,0" FontSize="20" Height="50" Width="382" Content="asd"/>
+        <Label x:Name="lblSesion" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="30,86,0,0" FontSize="20" Height="50" Width="382" Content="asd"/>
         <Button x:Name="btnPedirDia" Content="Bloquear dias" HorizontalAlignment="Left" Margin="55,162,0,0" VerticalAlignment="Top" Height="40" Width="240" Click="btnPedirDia_Click"/>
         <Button x:Name="btnVerSolicitudes" Content="Ver solicitudes" HorizontalAlignment="Left" Margin="55,225,0,0" VerticalAlignment="Top" Height="40" Width="240" Click="btnVerSolicitudes_Click"/>
         <Button x:Name="btnDiasDisponibles" Content="Ver dias disponibles" HorizontalAlignment="Left" Margin="55,288,0,0" VerticalAlignment="Top" Height="40" Width="240" Click="btnDiasDisponibles_Click"/>
@@ -26,15 +26,5 @@
                 </TransformGroup>
             </Calendar.RenderTransform>
         </Calendar>
-        <Image Margin="34,-28,656,368" Source="/img/LogoApp.png" RenderTransformOrigin="0.5,0.5">
-            <Image.RenderTransform>
-                <TransformGroup>
-                    <ScaleTransform ScaleX="0.5" ScaleY="0.5"/>
-                    <SkewTransform/>
-                    <RotateTransform/>
-                    <TranslateTransform/>
-                </TransformGroup>
-            </Image.RenderTransform>
-        </Image>
     </Grid>
 </Page>

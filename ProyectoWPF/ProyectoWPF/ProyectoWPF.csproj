@@ -10,16 +10,16 @@
 
   <ItemGroup>
     <None Remove="img\LogoApp.png" />
-    <None Remove="LogoApp.png" />
-    <None Remove="Logo_Marcos_Zaragoza.png" />
+    <None Remove="img\LogoApp2.png" />
   </ItemGroup>
 
   <ItemGroup>
     <Resource Include="img\LogoApp.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="LogoApp.png" />
-    <Resource Include="Logo_Marcos_Zaragoza.png" />
+    <Resource Include="img\LogoApp2.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
   </ItemGroup>
 
 </Project>

@@ -14,7 +14,7 @@
         <TextBox x:Name="txtBoxUser" HorizontalAlignment="Left" Margin="342,320,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="212" TextChanged="TextBox_TextChanged"/>
         <Label Content="Usuario" HorizontalAlignment="Left" Margin="338,289,0,0" VerticalAlignment="Top"/>
         <Label Content="Contraseña" HorizontalAlignment="Left" Margin="338,370,0,0" VerticalAlignment="Top"/>
-        <Image HorizontalAlignment="Left" Height="269" Margin="316,10,0,0" VerticalAlignment="Top" Width="302" Source="/img/LogoApp.png" Stretch="None"/>
+        <Image HorizontalAlignment="Left" Height="250" Margin="323,34,0,0" VerticalAlignment="Top" Width="250" Source="/img/LogoApp2.png" Stretch="Fill"/>
         <PasswordBox x:Name="pwBoxPassword" HorizontalAlignment="Left" Margin="342,401,0,0" VerticalAlignment="Top" Width="212"/>
 
     </Grid>
