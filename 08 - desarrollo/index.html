@@ -681,6 +681,197 @@
 
 <h1 id="08-desarrollo">08 Desarrollo</h1>
 <h2 id="desarrollo-del-proyecto">Desarrollo del proyecto</h2>
+<h1 id="81-preparacion-del-entorno-de-desarrollo">8.1. Preparación del entorno de desarrollo</h1>
+<h2 id="instalacion-y-configuracion-de-las-herramientas">Instalación y configuración de las herramientas.</h2>
+<ul>
+<li>
+<p>API: IntelliJ IDEA, JDK 17 y Maven 3.9.11.</p>
+</li>
+<li>
+<p>Base de datos: XAMPP (MySQL).</p>
+</li>
+<li>
+<p>App de escritorio: Visual Studio 2026 con el SDK de .NET 10.</p>
+</li>
+<li>
+<p>App móvil: Flutter 3.47.7 (Dart 3.13.5), Visual Studio Code y Android Studio (con emulador).</p>
+</li>
+</ul>
+<h2 id="configuracion-del-proyecto">Configuración del proyecto.</h2>
+<ul>
+<li><strong>API:</strong> se configura en application.properties.</li>
+<li><strong>WPF:</strong> la URL de la API está en Services/ApiService.c (http://localhost:8080/).</li>
+<li><strong>Flutter:</strong> la URL está en ApiConfig.baseUrl (auth_service.dart). Hay que poner la IPv4 del PC que ejecuta la API, con móvil y PC en la misma wifi.</li>
+</ul>
+<h2 id="preparacion-de-la-base-de-datos">Preparación de la base de datos.</h2>
+<p>Se crea en XAMPP una base de datos llamada proyectoaccesoadatos con las tablas Profesor, Calendario, GruposAlumnado, SesionHorario y Solicitudes. Después se enlaza con la API mediante spring.datasource.url, username y password. Los profesores se insertan a mano y su contraseña se guarda cifrada con BCrypt.</p>
+<h2 id="dependencias-necesarias">Dependencias necesarias.</h2>
+<p>Maven las descarga solas desde el pom.xml. En Flutter se instalan con "flutter pub get" y en WPF no hay paquetes externos.</p>
+<h1 id="82-estructura-del-proyecto">8.2. Estructura del proyecto</h1>
+<h2 id="explicacion-de-la-funcion-de-los-archivos-principales">Explicación de la función de los archivos principales.</h2>
+<ul>
+<li>
+<p>ProyectoApplication.java: arranca la API.</p>
+</li>
+<li>
+<p>SecurityConfig.java, JwtFilter.java, JwtUtil.java: seguridad y tokens.</p>
+</li>
+<li>
+<p>Controller.java: endpoints REST.</p>
+</li>
+<li>
+<p>ApiService.cs: único cliente HTTP del WPF (login, GET, POST, PUT y DELETE).</p>
+</li>
+<li>
+<p>auth_service.dart y calendario_service.dart: llamadas a la API en Flutter.</p>
+</li>
+<li>
+<p>main.dart: arranque, providers y rutas de la app móvil.</p>
+</li>
+</ul>
+<h2 id="organizacion-del-codigo-fuente">Organización del código fuente.</h2>
+<ul>
+<li>
+<p>API: capas controller → service → repository → domain, más exception y security`.</p>
+</li>
+<li>
+<p>WPF: una página XAML por pantalla (Login, Inicio, Solicitud, Historial, Bloqueo, Días disponibles), estilos en Estilos.xaml, y servicio y modelos aparte.</p>
+</li>
+<li>
+<p>Flutter: separación en models, providers (estado), services (API), screens y widgets.</p>
+</li>
+</ul>
+<h1 id="83-implementacion-de-las-funcionalidades">8.3. Implementación de las funcionalidades</h1>
+<h2 id="login-con-token-jwt">Login con token JWT</h2>
+<h2 id="que-hace">Qué hace.</h2>
+<p>Valida usuario y contraseña y devuelve un token y los datos del profesor. Hay un login para profesores y otro solo para administradores (el WPF).</p>
+<h2 id="como-se-ha-implementado">Cómo se ha implementado.</h2>
+<p>La API comprueba la contraseña con BCrypt y genera un JWT firmado con caducidad. Los clientes lo envían en Authorization: Bearer. El login de admin devuelve 401 si las credenciales son incorrectas y 403 si el usuario no es administrador.</p>
+<h2 id="que-archivos-intervienen">Qué archivos intervienen.</h2>
+<p>ProfesorController, JwtUtil, JwtFilter, SecurityConfig, ApiService.cs, login_screen.dart y auth_service.dart.</p>
+<h2 id="explicacion-de-las-partes-relevantes-del-codigo">Explicación de las partes relevantes del código.</h2>
+<p>SecurityConfig deja libres solo /profesoreslogin y /profesoresloginadmin, y el resto exige token. El token móvil se guarda en flutter_secure_storage.</p>
+<h1 id="bloqueo-de-dias-administrador">Bloqueo de días (administrador)</h1>
+<h2 id="que-hace_1">Qué hace.</h2>
+<p>El administrador bloquea o desbloquea días, de uno en uno o por rango, para que no se puedan solicitar.</p>
+<h2 id="como-se-ha-implementado_1">Cómo se ha implementado.</h2>
+<p>La pantalla WPF llama a POST /calendarios, a un endpoint de rango y a DELETE /calendarios/{fecha}. La API guarda un registro por día en la tabla Calendario.</p>
+<h2 id="que-archivos-intervienen_1">Qué archivos intervienen.</h2>
+<p>BloqueoPage.xaml(.cs), CalendarioController, CalendarioServiceImpl, CalendarioRepository y Calendario.java.</p>
+<h2 id="explicacion-de-las-partes-relevantes-del-codigo_1">Explicación de las partes relevantes del código.</h2>
+<p>addCalendarioRango recorre las fechas desde el inicio hasta el fin y crea un bloqueo por cada una.</p>
+<h1 id="consulta-de-dias-disponibles">Consulta de días disponibles</h1>
+<h2 id="que-hace_2">Qué hace.</h2>
+<p>Muestra en un calendario qué días están bloqueados y cuáles se pueden solicitar.</p>
+<h2 id="como-se-ha-implementado_2">Cómo se ha implementado.</h2>
+<p>Consulta GET /calendario en WPF y GET /calendariobyfechas?inicio&amp;fin en Flutter.</p>
+<h2 id="que-archivos-intervienen_2">Qué archivos intervienen.</h2>
+<p>DiasDisponiblesPage.xaml(.cs), calendario_service.dart, calendario_provider.dart y solicitud_dia.dart.</p>
+<h2 id="explicacion-de-las-partes-relevantes-del-codigo_2">Explicación de las partes relevantes del código.</h2>
+<p>La API devuelve 400 si la fecha de inicio es posterior a la de fin.</p>
+<h1 id="perfil-y-foto-de-perfil">Perfil y foto de perfil</h1>
+<h2 id="que-hace_3">Qué hace.</h2>
+<p>El profesor consulta y edita su perfil y sube, cambia o borra su foto.</p>
+<h2 id="como-se-ha-implementado_3">Cómo se ha implementado.</h2>
+<p>La foto se envía con PUT /profesores/{id}/foto y se guarda como binario en la tabla Profesor. GET devuelve los bytes y DELETE la elimina.</p>
+<h2 id="que-archivos-intervienen_3">Qué archivos intervienen.</h2>
+<p>ProfesorController, Profesor.java, info_usuario.dart, editar_perfil_usuario.dart y avatar_usuario.dart.</p>
+<h3 id="explicacion-de-las-partes-relevantes-del-codigo_3">Explicación de las partes relevantes del código.</h3>
+<p>La foto lleva @Lob y @JsonIgnore, así que no viaja en el JSON del profesor y solo se pide por su endpoint.</p>
+<h1 id="solicitud-de-dia-de-asuntos-propios">Solicitud de día de asuntos propios</h1>
+<h2 id="que-hace_4">Qué hace.</h2>
+<p>El profesor elige un día y envía la solicitud.</p>
+<h2 id="como-se-ha-implementado_4">Cómo se ha implementado.</h2>
+<p>Hay pantallas en ambas apps (SolicitudPage en WPF y solicitud_dia.dart en Flutter). Estado actual: en Flutter el envío aún está simulado (DiaAsuntosPropiosProvider.enviar), y la API no tiene todavía entidad ni endpoints de solicitudes.</p>
+<h2 id="que-archivos-intervienen_4">Qué archivos intervienen.</h2>
+<p>SolicitudPage.xaml(.cs), HistorialPage.xaml(.cs), dia_asuntos_propios_provider.dart y solicitud_dia.dart`.</p>
+<h2 id="explicacion-de-las-partes-relevantes-del-codigo_4">Explicación de las partes relevantes del código.</h2>
+<p>El provider usa ChangeNotifier y notifica a la interfaz mientras enviando es true.</p>
+<h1 id="84-codigo-fuente">8.4. Código fuente</h1>
+<h2 id="explicacion-de-las-funciones-clases-o-metodos-principales">Explicación de las funciones, clases o métodos principales.</h2>
+<ul>
+<li>
+<p>JwtUtil.generarToken / obtenerUsuario: crea el token y lo valida (devuelve vacío si no es válido o ha caducado).</p>
+</li>
+<li>
+<p>JwtFilter: lee la cabecera Authorization y autentica la petición.</p>
+</li>
+<li>
+<p>CalendarioServiceImpl.addCalendarioRango: bloquea un rango de fechas.</p>
+</li>
+<li>
+<p>ApiService.LoginAsync / EnviarAsync: login y reintento automático con token nuevo.</p>
+</li>
+<li>
+<p>AuthService (Flutter): guarda el token, construye las cabeceras y gestiona login y foto.</p>
+</li>
+</ul>
+<h2 id="explicacion-de-la-conexion-con-la-base-de-datos">Explicación de la conexión con la base de datos.</h2>
+<p>La API usa Spring Data JPA con Hibernate y el driver MySQL Connector/J. Los datos de conexión están en application.properties y las tablas se mapean con entidades (@Entity, @Table). Las apps nunca acceden a la base de datos, solo a la API. ddl-auto=none, así que Hibernate no crea las tablas.</p>
+<h2 id="gestion-de-errores-y-excepciones-cuando-proceda">Gestión de errores y excepciones, cuando proceda.</h2>
+<ul>
+<li>
+<p>API: excepciones propias (ProfesorNotFoundException, CalendarioNotFoundException, etc.) gestionadas con @ExceptionHandler en cada controlador. Además hay respuestas 400 (fechas incorrectas), 401 (sin token o credenciales erróneas) y 403 (no administrador).</p>
+</li>
+<li>
+<p>WPF: el enum LoginResultado (Ok, CredencialesIncorrectas, SinPermisos) y la renovación del token.</p>
+</li>
+<li>
+<p>Flutter: clase AuthException, comprobación del código HTTP y try/catch.</p>
+</li>
+</ul>
+<h1 id="85-librerias-y-dependencias">8.5. Librerías y dependencias</h1>
+<h2 id="dependencias-utilizadas">Dependencias utilizadas.</h2>
+<ul>
+<li>
+<p>API: Spring Boot (webmvc, data-jpa, security), JJWT, MySQL Connector/J y Lombok.</p>
+</li>
+<li>
+<p>WPF: ninguna externa (solo .NET con System.Net.Http.Json).</p>
+</li>
+<li>
+<p>Flutter: http, provider, flutter_secure_storage, shared_preferences, table_calendar, lottie, image_picker, intl, cupertino_icons y flutter_native_splash.</p>
+</li>
+</ul>
+<h2 id="versiones">Versiones.</h2>
+<p>Spring Boot 4.1.2, Java 17, JJWT 0.12.6, .NET 10, Flutter 3.47.7 y Dart 3.13.5.</p>
+<h2 id="archivo-de-configuracion-de-dependencias-por-ejemplo-requirementstxt-packagejson-o-equivalente">Archivo de configuración de dependencias (por ejemplo, requirements.txt, package.json o equivalente).</h2>
+<ul>
+<li>
+<p>API: pom.xml</p>
+</li>
+<li>
+<p>WPF: ProyectoWPF.csproj</p>
+</li>
+<li>
+<p>Flutter: pubspec.yaml</p>
+</li>
+</ul>
+<h1 id="86-repositorio-del-proyecto">8.6. Repositorio del proyecto</h1>
+<h2 id="enlace-al-repositorio-github">Enlace al repositorio GitHub.</h2>
+<p>https://github.com/joelglfp-a11y/proyectocombinado</p>
+<h2 id="organizacion-del-repositorio">Organización del repositorio.</h2>
+<p>Un único repositorio con cuatro carpetas: ProyectoAccesoADatos (API), ProyectoWPF (escritorio), flutterproyecto (móvil) y documentacionProyecto (MkDocs).</p>
+<h2 id="ramas-utilizadas-si-procede">Ramas utilizadas, si procede.</h2>
+<ul>
+<li>
+<p>main: versión estable.</p>
+</li>
+<li>
+<p>develop y DevelopFuncional: integración.</p>
+</li>
+<li>
+<p>DevelopAcessoAdatos, DevelopWPF y DevelopFlutter: una por cada parte del proyecto.</p>
+</li>
+<li>
+<p>Ramas de funcionalidad, por ejemplo encryptado-login-contraseña-profesor, foto-de-perfil-profesor, conexion-con-api, hotbar-y-otros-estetica y Screen-petición-día-asuntos-propios.</p>
+</li>
+<li>
+<p>gh-pages: documentación publicada.</p>
+</li>
+</ul>
+<h2 id="historial-de-commits">Historial de commits.</h2>
+<p>A lo largo del proyecto hemos realizado varios commits se pueden ver en https://github.com/joelglfp-a11y/proyectocombinado/commits/main</p>
 
 
 

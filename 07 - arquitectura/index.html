@@ -681,6 +681,71 @@
 
 <h1 id="07-arquitectura">07 Arquitectura</h1>
 <h2 id="arquitectura-del-proyecto">Arquitectura del proyecto</h2>
+<h1 id="71-arquitectura-de-la-aplicacion">7.1. Arquitectura de la aplicación</h1>
+<h2 id="tipo-de-arquitectura-utilizada">Tipo de arquitectura utilizada.</h2>
+<p>Arquitectura cliente-servidor con una API REST en una red local.</p>
+<h2 id="componentes-principales">Componentes principales.</h2>
+<ul>
+<li>
+<p>API (Spring): Controladores, servicios, repositorios y entidades.</p>
+</li>
+<li>
+<p>Base de datos (MySQL): tablas, relaciones; solo accesibles a través de la API.</p>
+</li>
+<li>
+<p>Aplicacion de escritorio (WPF, C#): paginas, ventanas y llamadas a la API.</p>
+</li>
+<li>
+<p>Aplicacion movil (Flutter): screens, widgets, providers, services y models.</p>
+</li>
+</ul>
+<h2 id="comunicacion-entre-componentes">Comunicación entre componentes.</h2>
+<p>Los usuarios se comunican con la API por HTTP enviando y recibiendo JSON que son utilizados para montar los datos en las aplicaciones.</p>
+<h1 id="72-lenguajes-de-programacion">7.2. Lenguajes de programación</h1>
+<h2 id="lenguajes-utilizados">Lenguajes utilizados.</h2>
+<p>Java 17, C#, Dart, XAML y SQL.</p>
+<h2 id="funcion-de-cada-uno">Función de cada uno.</h2>
+<ul>
+<li>
+<p>Java: API REST</p>
+</li>
+<li>
+<p>C# y XAML: Aplicación escritorio</p>
+</li>
+<li>
+<p>Dart: Aplicación móvil</p>
+</li>
+<li>
+<p>SQL: Base de datos</p>
+</li>
+</ul>
+<h1 id="73-herramientas-de-desarrollo">7.3. Herramientas de desarrollo</h1>
+<h2 id="ide-o-editor">IDE o editor.</h2>
+<ul>
+<li>
+<p>InteliJ: API</p>
+</li>
+<li>
+<p>Visual Studio 2026: Aplicación de escritorio</p>
+</li>
+<li>
+<p>Visual Studio Code + Android Studio: Aplicación de movil</p>
+</li>
+</ul>
+<h2 id="herramientas-de-diseno">Herramientas de diseño.</h2>
+<ul>
+<li>
+<p>Draw.io: Diseño de base de datos</p>
+</li>
+<li>
+<p>Figma: Pantallas movil</p>
+</li>
+<li>
+<p>Hoja y papel: Pantallas escritorio</p>
+</li>
+</ul>
+<h1 id="74-justificacion-tecnologica">7.4. Justificación tecnológica</h1>
+<p>El motivo por el que hemos elegido estas tecnologias es porque son las que nos han enseñado en clase y nos resulta mas comodo trabajar con herramientas y tecnologias en las que ya tenemos una base.</p>
 
 
 

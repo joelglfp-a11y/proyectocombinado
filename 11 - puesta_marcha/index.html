@@ -681,6 +681,33 @@
 
 <h1 id="11-puesta-en-marcha">11 Puesta en marcha</h1>
 <h2 id="puesta-en-marcha-del-proyecto">Puesta en marcha del proyecto</h2>
+<h1 id="111-requisitos-previos">11.1. Requisitos previos</h1>
+<p>El hardware necesario es un ordenador, donde estará alojada la base de datos y la API, y dependiendo de la aplicacion que se quiera usar, un ordenador (sirve el mismo que aloja el servidor) o un movil.</p>
+<p>El software necesario en el ordenador de la base de datos es maven, un IDE (InteliJ por ejemplo), y XAMPP.</p>
+<p>Versiones necesarias:</p>
+<ul>
+<li>
+<p>SDK: 3.13.5</p>
+</li>
+<li>
+<p>Flutter: 3.47.7</p>
+</li>
+<li>
+<p>Dart: 3.13.5</p>
+</li>
+<li>
+<p>Maven: 3.9.11</p>
+</li>
+</ul>
+<h1 id="112-instalacion">11.2. Instalación</h1>
+<h2 id="instalacion-de-dependencias">Instalación de dependencias.</h2>
+<p>Las dependencias de maven se instalan automaticamente en el proyecto de maven desde InteliJ, en caso de no hacerse automaticamente se podrá hacer manualmente haciendo click derecho en el archivo pom.xml y seleccionar "Descargar dependencias".</p>
+<h2 id="configuracion-de-la-base-de-datos">Configuración de la base de datos.</h2>
+<p>La base de datos debe crearse manualmente, una vez creada y enlazada con la aplicacion de Spring se rellenará automaticamente con las tablas y relaciones necesarias. La manera de enlazarlas es mediante el archivo "application.properties" en la carpeta del proyecto Spring.</p>
+<h1 id="113-ejecucion">11.3. Ejecución</h1>
+<p>Las aplicaciones, tanto la de escritorio como de movil bastarian con descargar su respectivo ejecutable y ejectuarlo. </p>
+<h1 id="114-despliegue">11.4. Despliegue</h1>
+<p>El ordenador elegido se utilizará como servidor local en la red del insituto, para que mediante las consultas, los usuarios conectados a la red del centro sean capaces de aprovechar todas las funcionalidades que se les ofrece en la aplicacion.</p>
 
 
 
